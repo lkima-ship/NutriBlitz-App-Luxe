@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+  if(localStorage.getItem('nutriblitz_access') !== '1'){
+    // Autorise aussi le test direct avec ?access=paid
+    const params = new URLSearchParams(location.search);
+    if(params.get('access') !== 'paid'){
+      location.href = 'index.html#tarifs';
+    }
+  }
+</script>
     <meta charset="UTF-8">
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
