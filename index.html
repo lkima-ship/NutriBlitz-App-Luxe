@@ -538,10 +538,12 @@
 
   /* ===== CONFIG PAIEMENT ===== */
   const PAYMENT_LINKS = {
-    trial:   "https://buy.stripe.com/REMPLACE_TRIAL_1EUR",
-    starter: "https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a",
-    pro:     "https://buy.stripe.com/REMPLACE_PRO",
-    pack30:  "https://buy.stripe.com/REMPLACE_PACK30"
+const STRIPE_PRICE_IDS = {
+  trial: "price_1UrYv7J9PYrZBJNi0k4SbBDV",
+  starter: "price_1UrYpdJ9PYrZBJNi0mpJQOGX",
+  pro: "price_1UrYshJ9PYrZBJNiZAsxPSgV",
+  elite: "price_1UrYx6J9PYrZBJNiqIKd2vSH"
+};
   };
 
   const VALID_CODES = ["NUTRI-PRO-2026", "FUEL30", "DEMO-PAID"];
@@ -563,7 +565,7 @@
     if(url && !url.includes('REMPLACE')){
       window.open(url, '_blank');
     } else {
-      alert("Paiement démo : ce lien Stripe n'est pas encore configuré.\n\nEn attendant, utilise le code démo : NUTRI-PRO-2026");
+      
       openAccessModal();
     }
   }
