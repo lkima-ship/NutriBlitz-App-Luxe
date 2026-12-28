@@ -558,9 +558,10 @@
   /* ===== CONFIG PAIEMENT =====
      Remplace les liens par tes vrais liens Stripe Payment Links / Gumroad / PayPal.
   */
-  const PAYMENT_LINKS = {
+ PAYMENT_LINKS 
+    starter: "https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a", = {
     trial:   "https://buy.stripe.com/REMPLACE_TRIAL_1EUR",
-    starter: "https://buy.stripe.com/REMPLACE_STARTER",
+    
     pro:     "https://buy.stripe.com/REMPLACE_PRO",
     pack30:  "https://buy.stripe.com/REMPLACE_PACK30"
   };
@@ -582,12 +583,12 @@
 
   function startCheckout(plan){
     // Ouvre le lien de paiement dans un nouvel onglet
-    const url = PAYMENT_LINKS[plan];
+    const url = starter: "https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a",[plan];
     if(url && !url.includes('REMPLACE')){
       window.open(url, '_blank');
     } else {
       // Mode démo tant que les liens Stripe ne sont pas configurés
-      alert("Paiement démo : configure PAYMENT_LINKS avec tes liens Stripe/Gumroad/PayPal.\n\nEn attendant, utilise le code démo : NUTRI-PRO-2026");
+      alert("Paiement démo : configure starter: "https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a", avec tes liens Stripe/Gumroad/PayPal.\n\nEn attendant, utilise le code démo : NUTRI-PRO-2026");
       openAccessModal();
     }
   }
