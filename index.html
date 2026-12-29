@@ -736,4 +736,866 @@ style="--progress:70%;--ring-color:var(--cyan)">
 <div class="step-number">03</div>
 <h3>Ton espace</h3>
 <p>Accède à ton compte après activation sécurisée.</p>
-</
+</div>
+
+<div class="step">
+<div class="step-number">04</div>
+<h3>Ton suivi</h3>
+<p>Organise tes repas et suis tes objectifs.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FONCTIONNALITES -->
+
+<section id="fonctionnalites">
+
+<div class="section-title">
+
+<div class="badge">Fonctionnalités</div>
+
+<h2>Les outils NutriBlitz</h2>
+
+<p>
+Les fonctionnalités disponibles dépendront
+du forfait et de leur activation dans l'application.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">📅</div>
+<h3>Planning alimentaire</h3>
+<p>Organise tes repas sur plusieurs jours.</p>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Calories et macros</h3>
+<p>Suis les calories, protéines, glucides et lipides.</p>
+</div>
+
+<div class="card">
+<div class="icon">🛒</div>
+<h3>Liste de courses</h3>
+<p>Prépare tes ingrédients.</p>
+</div>
+
+<div class="card">
+<div class="icon">🏋️</div>
+<h3>Sport et nutrition</h3>
+<p>Organise ton alimentation autour du sport.</p>
+</div>
+
+<div class="card">
+<div class="icon">📸</div>
+<h3>Photo Meal IA</h3>
+<p>
+Analyse nutritionnelle par photo prévue.
+Service IA à connecter.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>Interface mobile</h3>
+<p>Utilise NutriBlitz sur téléphone.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- JAUGES DEMONSTRATION -->
+
+<section id="dashboard">
+
+<div class="section-title">
+
+<div class="badge">Démonstration</div>
+
+<h2>📊 Jauges nutritionnelles</h2>
+
+<p>
+Teste les jauges avec une saisie manuelle.
+Cette démonstration n'est pas un espace client payant.
+</p>
+
+</div>
+
+<div class="rings">
+
+<div class="ring-card">
+
+<div class="ring" id="calRing">
+<span id="calPercent">0 %</span>
+</div>
+
+<h3>🔥 Calories</h3>
+
+<small id="calText">0 / 2400 kcal</small>
+
+</div>
+
+<div class="ring-card">
+
+<div class="ring"
+id="proteinRing"
+style="--ring-color:#22d3ee">
+<span id="proteinPercent">0 %</span>
+</div>
+
+<h3>💪 Protéines</h3>
+
+<small id="proteinText">0 / 140 g</small>
+
+</div>
+
+<div class="ring-card">
+
+<div class="ring"
+id="carbRing"
+style="--ring-color:#f59e0b">
+<span id="carbPercent">0 %</span>
+</div>
+
+<h3>🍚 Glucides</h3>
+
+<small id="carbText">0 / 250 g</small>
+
+</div>
+
+<div class="ring-card">
+
+<div class="ring"
+id="fatRing"
+style="--ring-color:#c084fc">
+<span id="fatPercent">0 %</span>
+</div>
+
+<h3>🥑 Lipides</h3>
+
+<small id="fatText">0 / 70 g</small>
+
+</div>
+
+</div>
+
+<div class="card" style="margin-top:30px">
+
+<h3>🍽️ Ajouter un repas</h3>
+
+<p>
+Renseigne les valeurs nutritionnelles de ton repas.
+</p>
+
+<form id="mealForm" class="meal-form">
+
+<label class="full">
+Nom du repas
+<input
+id="mealName"
+type="text"
+placeholder="Exemple : Déjeuner"
+maxlength="70"
+required>
+</label>
+
+<label>
+Calories (kcal)
+<input
+id="mealCalories"
+type="number"
+min="0"
+max="10000"
+step="1"
+required>
+</label>
+
+<label>
+Protéines (g)
+<input
+id="mealProtein"
+type="number"
+min="0"
+max="1000"
+step="0.1"
+required>
+</label>
+
+<label>
+Glucides (g)
+<input
+id="mealCarbs"
+type="number"
+min="0"
+max="1000"
+step="0.1"
+required>
+</label>
+
+<label>
+Lipides (g)
+<input
+id="mealFat"
+type="number"
+min="0"
+max="1000"
+step="0.1"
+required>
+</label>
+
+<button
+type="submit"
+class="btn btn-green full">
+Ajouter le repas
+</button>
+
+</form>
+
+<p id="mealStatus" class="status" role="status"></p>
+
+</div>
+
+<div class="card" style="margin-top:20px">
+
+<h3>📋 Mes repas de démonstration</h3>
+
+<ul id="mealList" class="meal-list"></ul>
+
+<button
+type="button"
+class="btn"
+id="resetMeals">
+Réinitialiser
+</button>
+
+</div>
+
+<div class="notice">
+
+<strong>ℹ️ Démonstration uniquement</strong>
+
+<p>
+Les valeurs sont saisies manuellement.
+Elles ne sont pas sauvegardées sur un serveur.
+Les objectifs affichés sont fictifs.
+</p>
+
+</div>
+
+</section>
+
+<!-- TARIFS -->
+
+<section id="tarifs">
+
+<div class="section-title">
+
+<div class="badge">Paiement Stripe</div>
+
+<h2>Choisis ton abonnement</h2>
+
+<p>
+Trois forfaits mensuels.
+Aucun essai à 1 €.
+</p>
+
+</div>
+
+<div class="pricing">
+
+<!-- STARTER -->
+
+<article class="price-card">
+
+<h3>💪 Starter</h3>
+
+<div class="price">
+7,99 €
+<small>par mois</small>
+</div>
+
+<p>
+Pour commencer ton suivi nutritionnel.
+</p>
+
+<ul>
+<li>Planning alimentaire</li>
+<li>Suivi calories</li>
+<li>Jauges protéines</li>
+<li>Glucides et lipides</li>
+<li>Suivi des repas</li>
+</ul>
+
+<a
+href="https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a"
+class="btn"
+target="_blank"
+rel="noopener noreferrer">
+
+Choisir Starter 7,99 € →
+
+</a>
+
+</article>
+
+<!-- PRO -->
+
+<article class="price-card featured">
+
+<h3>🔥 Pro</h3>
+
+<div class="price">
+14,99 €
+<small>par mois</small>
+</div>
+
+<p>
+Pour un suivi nutritionnel avancé.
+</p>
+
+<ul>
+<li>Tout Starter</li>
+<li>Objectifs personnalisés (prévus)</li>
+<li>Statistiques avancées (prévues)</li>
+<li>Planning enrichi (prévu)</li>
+<li>Historique détaillé (prévu)</li>
+</ul>
+
+<a
+href="https://buy.stripe.com/aFa6oIcVr4fO6AUgno7bW0d"
+class="btn btn-green"
+target="_blank"
+rel="noopener noreferrer">
+
+Choisir Pro 14,99 € →
+
+</a>
+
+</article>
+
+<!-- ELITE -->
+
+<article class="price-card">
+
+<h3>👑 Elite</h3>
+
+<div class="price">
+39,00 €
+<small>par mois</small>
+</div>
+
+<p>
+Pour accéder aux outils les plus complets.
+</p>
+
+<ul>
+<li>Tout Pro</li>
+<li>Photo Meal IA (prévue)</li>
+<li>Analyse nutritionnelle avancée (prévue)</li>
+<li>Outils premium (prévus)</li>
+<li>Suivi enrichi (prévu)</li>
+</ul>
+
+<a
+href="https://buy.stripe.com/14AbJ25sZh2AaRab347bW0e"
+class="btn"
+target="_blank"
+rel="noopener noreferrer">
+
+Choisir Elite 39 € →
+
+</a>
+
+</article>
+
+</div>
+
+<div class="notice">
+
+<strong>🔐 Accès aux abonnements</strong>
+
+<p>
+Les paiements sont effectués sur Stripe.
+L'activation automatique des fonctionnalités
+Starter, Pro et Elite nécessite encore
+la connexion d'un système d'authentification
+et de vérification des abonnements.
+</p>
+
+<p>
+Vérifie les tarifs et les conditions
+sur Stripe avant de confirmer ton paiement.
+</p>
+
+</div>
+
+</section>
+
+<!-- SANTE -->
+
+<section id="glp1">
+
+<div class="notice">
+
+<div class="badge">Nutrition & GLP-1</div>
+
+<h2>Un accompagnement nutritionnel à adapter</h2>
+
+<p>
+Si tu prends Ozempic, Wegovy ou Mounjaro,
+demande conseil à ton médecin ou diététicien
+pour adapter ton alimentation.
+</p>
+
+<p>
+NutriBlitz ne remplace pas un suivi médical
+et ne garantit pas de réduire les effets indésirables.
+</p>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+
+<div class="section-title">
+
+<div class="badge">FAQ</div>
+
+<h2>Questions fréquentes</h2>
+
+</div>
+
+<div class="faq">
+
+<details>
+
+<summary>Comment payer ?</summary>
+
+<p>
+Choisis Starter, Pro ou Elite.
+Le bouton ouvre la page de paiement Stripe correspondante.
+</p>
+
+</details>
+
+<details>
+
+<summary>Est-ce un abonnement mensuel ?</summary>
+
+<p>
+Oui, les trois offres sont présentées
+comme des abonnements mensuels.
+Vérifie les conditions sur Stripe.
+</p>
+
+</details>
+
+<details>
+
+<summary>Y a-t-il un essai à 1 € ?</summary>
+
+<p>
+Non. Les abonnements commencent directement
+à 7,99 €, 14,99 € ou 39 € par mois.
+</p>
+
+</details>
+
+<details>
+
+<summary>Comment accéder à l'application après paiement ?</summary>
+
+<p>
+L'espace client sécurisé doit encore être connecté.
+Le paiement seul ne débloque pas automatiquement
+les fonctionnalités dans cette version.
+</p>
+
+</details>
+
+<details>
+
+<summary>La photo analyse-t-elle déjà les repas ?</summary>
+
+<p>
+Non. La fonctionnalité Photo Meal IA
+nécessite une connexion à un service d'intelligence artificielle.
+</p>
+
+</details>
+
+<details>
+
+<summary>NutriBlitz remplace-t-il un médecin ?</summary>
+
+<p>
+Non. NutriBlitz est un outil d'organisation nutritionnelle.
+</p>
+
+</details>
+
+</div>
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section>
+
+<div class="notice" style="text-align:center">
+
+<h2>Prêt à découvrir NutriBlitz Pro ?</h2>
+
+<p>
+Choisis le forfait adapté à tes objectifs.
+</p>
+
+<a href="#tarifs" class="btn btn-green">
+Voir les abonnements →
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<h3>🟢 NutriBlitz Pro</h3>
+
+<p>Nutrition • Performance • Organisation</p>
+
+<p>
+© <span id="year"></span> NutriBlitz Pro
+</p>
+
+</footer>
+
+<script>
+
+"use strict";
+
+/* =====================================
+   CONFIGURATION STRIPE
+===================================== */
+
+const STRIPE = {
+  starter: {
+    priceId: "price_1UrYpdJ9PYrZBJNi0mpJQOGX",
+    url: "https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a"
+  },
+
+  pro: {
+    priceId: "price_1UrYshJ9PYrZBJNiZAsxPSgV",
+    url: "https://buy.stripe.com/aFa6oIcVr4fO6AUgno7bW0d"
+  },
+
+  elite: {
+    priceId: "price_1UrYx6J9PYrZBJNiqIKd2vSH",
+    url: "https://buy.stripe.com/14AbJ25sZh2AaRab347bW0e"
+  }
+};
+
+/*
+IMPORTANT :
+Les priceId sont des références publiques Stripe.
+Ils ne vérifient pas le paiement.
+La vérification des abonnements doit
+être réalisée par un serveur sécurisé.
+*/
+
+/* =====================================
+   MENU MOBILE
+===================================== */
+
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+
+function closeMenu() {
+  menu.classList.remove("open");
+  menuBtn.textContent = "☰";
+  menuBtn.setAttribute("aria-expanded", "false");
+}
+
+menuBtn.addEventListener("click", function() {
+
+  const ouvert = menu.classList.toggle("open");
+
+  menuBtn.textContent = ouvert ? "✕" : "☰";
+
+  menuBtn.setAttribute(
+    "aria-expanded",
+    String(ouvert)
+  );
+
+});
+
+menu.querySelectorAll("a").forEach(function(lien) {
+
+  lien.addEventListener("click", closeMenu);
+
+});
+
+/* =====================================
+   ANNEE
+===================================== */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* =====================================
+   DEMONSTRATION NUTRITIONNELLE
+===================================== */
+
+const meals = [];
+
+const goals = {
+  calories: 2400,
+  protein: 140,
+  carbs: 250,
+  fat: 70
+};
+
+const fields = {
+  calories: document.getElementById("mealCalories"),
+  protein: document.getElementById("mealProtein"),
+  carbs: document.getElementById("mealCarbs"),
+  fat: document.getElementById("mealFat")
+};
+
+const ringIds = {
+  calories: "cal",
+  protein: "protein",
+  carbs: "carb",
+  fat: "fat"
+};
+
+const units = {
+  calories: "kcal",
+  protein: "g",
+  carbs: "g",
+  fat: "g"
+};
+
+function updateDashboard() {
+
+  const totals = {
+    calories: 0,
+    protein: 0,
+    carbs: 0,
+    fat: 0
+  };
+
+  meals.forEach(function(meal) {
+
+    totals.calories += meal.calories;
+    totals.protein += meal.protein;
+    totals.carbs += meal.carbs;
+    totals.fat += meal.fat;
+
+  });
+
+  Object.keys(totals).forEach(function(key) {
+
+    const total = totals[key];
+
+    const percent = Math.round(
+      total / goals[key] * 100
+    );
+
+    const visualPercent = Math.min(
+      100,
+      percent
+    );
+
+    const prefix = ringIds[key];
+
+    document.getElementById(
+      prefix + "Ring"
+    ).style.setProperty(
+      "--progress",
+      visualPercent + "%"
+    );
+
+    document.getElementById(
+      prefix + "Percent"
+    ).textContent = percent + " %";
+
+    document.getElementById(
+      prefix + "Text"
+    ).textContent =
+      Number(total.toFixed(1)).toLocaleString("fr-FR") +
+      " / " +
+      goals[key].toLocaleString("fr-FR") +
+      " " +
+      units[key];
+
+  });
+
+  renderMeals();
+
+}
+
+/* =====================================
+   AFFICHAGE DES REPAS
+===================================== */
+
+function renderMeals() {
+
+  const list = document.getElementById("mealList");
+
+  list.replaceChildren();
+
+  if (meals.length === 0) {
+
+    const item = document.createElement("li");
+
+    item.textContent = "Aucun repas ajouté.";
+
+    list.appendChild(item);
+
+    return;
+  }
+
+  meals.forEach(function(meal, index) {
+
+    const item = document.createElement("li");
+
+    const text = document.createElement("span");
+
+    text.textContent =
+      meal.name +
+      " • " +
+      meal.calories +
+      " kcal • " +
+      meal.protein +
+      " g protéines";
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "btn";
+    button.textContent = "Retirer";
+
+    button.addEventListener("click", function() {
+
+      meals.splice(index, 1);
+
+      updateDashboard();
+
+    });
+
+    item.appendChild(text);
+    item.appendChild(button);
+
+    list.appendChild(item);
+
+  });
+
+}
+
+/* =====================================
+   AJOUTER UN REPAS
+===================================== */
+
+document.getElementById("mealForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const status = document.getElementById("mealStatus");
+
+  const name = document.getElementById("mealName")
+    .value.trim();
+
+  if (!name || name.length > 70) {
+
+    status.textContent = "Nom de repas invalide.";
+
+    return;
+  }
+
+  const meal = { name };
+
+  let valid = true;
+
+  Object.entries(fields).forEach(function(entry) {
+
+    const key = entry[0];
+    const input = entry[1];
+
+    const value = Number(input.value);
+
+    if (
+      input.value.trim() === "" ||
+      !Number.isFinite(value) ||
+      value < 0 ||
+      value > Number(input.max)
+    ) {
+      valid = false;
+    }
+
+    meal[key] = value;
+
+  });
+
+  if (!valid) {
+
+    status.textContent =
+      "Vérifie les valeurs nutritionnelles.";
+
+    return;
+  }
+
+  if (meals.length >= 30) {
+
+    status.textContent =
+      "Limite de 30 repas pour la démonstration.";
+
+    return;
+  }
+
+  meals.push(meal);
+
+  updateDashboard();
+
+  this.reset();
+
+  status.textContent = "Repas ajouté !";
+
+});
+
+/* =====================================
+   REINITIALISER
+===================================== */
+
+document.getElementById("resetMeals")
+.addEventListener("click", function() {
+
+  meals.length = 0;
+
+  updateDashboard();
+
+  document.getElementById("mealStatus")
+    .textContent = "Démonstration réinitialisée.";
+
+});
+
+/* INITIALISATION */
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
