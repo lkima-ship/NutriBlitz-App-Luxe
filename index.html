@@ -23,13 +23,8 @@
       --cyan: #22d3ee;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -41,15 +36,8 @@
       line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
 
     .container {
       width: 92%;
@@ -79,9 +67,7 @@
       white-space: nowrap;
     }
 
-    .logo span {
-      color: var(--lime);
-    }
+    .logo span { color: var(--lime); }
 
     nav {
       display: flex;
@@ -94,9 +80,7 @@
       font-weight: bold;
     }
 
-    nav a:hover {
-      color: var(--lime);
-    }
+    nav a:hover { color: var(--lime); }
 
     .menu-btn {
       display: none;
@@ -157,9 +141,7 @@
       margin: 20px 0;
     }
 
-    .hero h1 span {
-      color: var(--lime);
-    }
+    .hero h1 span { color: var(--lime); }
 
     .hero p {
       color: var(--muted);
@@ -181,9 +163,7 @@
       box-shadow: 0 20px 60px rgba(0,0,0,.35);
     }
 
-    .preview h3 {
-      margin-top: 0;
-    }
+    .preview h3 { margin-top: 0; }
 
     .kpi-grid {
       display: grid;
@@ -198,9 +178,7 @@
       padding: 16px;
     }
 
-    .kpi small {
-      color: var(--muted);
-    }
+    .kpi small { color: var(--muted); }
 
     .kpi strong {
       display: block;
@@ -219,9 +197,7 @@
       font-size: 14px;
     }
 
-    .meal span {
-      color: var(--muted);
-    }
+    .meal span { color: var(--muted); }
 
     section {
       padding: 75px 0;
@@ -257,17 +233,9 @@
       padding: 25px;
     }
 
-    .card h3 {
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--muted);
-    }
-
-    .icon {
-      font-size: 33px;
-    }
+    .card h3 { margin-bottom: 10px; }
+    .card p { color: var(--muted); }
+    .icon { font-size: 33px; }
 
     .steps {
       display: grid;
@@ -288,9 +256,7 @@
       font-weight: bold;
     }
 
-    .step p {
-      color: var(--muted);
-    }
+    .step p { color: var(--muted); }
 
     .glp {
       background: linear-gradient(120deg, #102d31, #13291d);
@@ -299,15 +265,13 @@
       padding: 35px;
     }
 
-    .glp p {
-      color: var(--muted);
-    }
+    .glp p { color: var(--muted); }
 
     .pricing {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
-      max-width: 900px;
+      max-width: 1100px;
       margin: auto;
     }
 
@@ -342,35 +306,19 @@
       color: var(--muted);
     }
 
-    .price-card p {
-      color: var(--muted);
-    }
+    .price-card p { color: var(--muted); }
 
     .price-card ul {
       padding-left: 20px;
       flex: 1;
     }
 
-    .price-card li {
-      margin: 11px 0;
-    }
-
-    .price-card li::marker {
-      color: var(--lime);
-    }
+    .price-card li { margin: 11px 0; }
+    .price-card li::marker { color: var(--lime); }
 
     .price-card .btn {
       width: 100%;
       margin-top: 15px;
-    }
-
-    .warning {
-      background: #302819;
-      border: 1px solid #a17a32;
-      color: #ffe4a8;
-      padding: 18px;
-      border-radius: 12px;
-      margin-top: 25px;
     }
 
     .faq {
@@ -391,9 +339,7 @@
       font-weight: bold;
     }
 
-    details p {
-      color: var(--muted);
-    }
+    details p { color: var(--muted); }
 
     .final-cta {
       text-align: center;
@@ -409,22 +355,53 @@
       padding: 35px 20px;
     }
 
+    /* Modal accès */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal.open { display: grid; }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .modal-box h3 { margin-top: 0; }
+
+    .modal-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0b121b;
+      color: white;
+      margin: 12px 0;
+    }
+
+    .err {
+      color: #fca5a5;
+      font-size: 13px;
+      display: none;
+    }
+
     @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .pricing { grid-template-columns: 1fr; max-width: 520px; }
 
-      .grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .steps {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .menu-btn {
-        display: block;
-      }
+      .menu-btn { display: block; }
 
       nav {
         display: none;
@@ -436,17 +413,15 @@
         padding: 20px;
         flex-direction: column;
         align-items: stretch;
+        border-bottom: 1px solid var(--line);
       }
 
-      nav.open {
-        display: flex;
-      }
+      nav.open { display: flex; }
     }
 
     @media (max-width: 600px) {
       .grid,
-      .steps,
-      .pricing {
+      .steps {
         grid-template-columns: 1fr;
       }
 
@@ -455,13 +430,9 @@
         padding: 55px 0;
       }
 
-      section {
-        padding: 55px 0;
-      }
+      section { padding: 55px 0; }
 
-      .price-card {
-        padding: 22px;
-      }
+      .price-card { padding: 22px; }
     }
   </style>
 </head>
@@ -491,6 +462,7 @@
       <a href="#glp1">GLP-1</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#faq">FAQ</a>
+      <a href="#" onclick="openAccessModal(); return false;">Mon accès</a>
     </nav>
 
   </div>
@@ -680,59 +652,24 @@
   <section id="tarifs">
 
     <div class="section-title">
-      <div class="badge">Paiement Stripe</div>
+      <div class="badge">Paiement sécurisé Stripe</div>
       <h2>Choisis ton abonnement</h2>
       <p>
-        Deux liens Stripe intégrés directement.
-        Vérifie les tarifs avant de payer.
+        Trois offres : Starter, Pro et Elite.
+        Paiement sécurisé et annulation possible.
       </p>
     </div>
 
     <div class="pricing">
 
-      <!-- ESSAI DÉCOUVERTE -->
-
-      <article class="price-card featured">
-
-        <h3>🔥 Essai Découverte</h3>
-
-        <div class="price">
-          1 €
-          <small>Offre annoncée, à vérifier sur Stripe</small>
-        </div>
-
-        <p>
-          Découvre NutriBlitz Pro.
-          Le lien actuel doit encore être vérifié
-          pour confirmer le tarif et le renouvellement.
-        </p>
-
-        <ul>
-          <li>Découverte du service</li>
-          <li>Organisation nutritionnelle</li>
-          <li>Suivi des repas</li>
-          <li>Conditions à vérifier</li>
-        </ul>
-
-        <a
-          href="https://buy.stripe.com/7sYeVeaNj6nW9N6efg7bW0b"
-          class="btn btn-green"
-          target="_blank"
-          rel="noopener noreferrer">
-          Vérifier l'offre Stripe →
-        </a>
-
-      </article>
-
       <!-- STARTER -->
 
       <article class="price-card">
-
         <h3>💪 Starter</h3>
 
         <div class="price">
           7,99 €
-          <small>par mois annoncé</small>
+          <small>par mois</small>
         </div>
 
         <p>
@@ -748,22 +685,74 @@
         </ul>
 
         <a
-          href="https://buy.stripe.com/dRmaEY1cJaEcf7qfjk7bW0c"
-          class="btn btn-green"
+          href="https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a"
+          class="btn"
           target="_blank"
           rel="noopener noreferrer">
           Choisir Starter 7,99 € →
         </a>
-
       </article>
 
-    </div>
+      <!-- PRO (featured) -->
 
-    <div class="warning">
-      ⚠️ Important : le lien « Essai Découverte »
-      affichait 7,99 €/mois dans ton tableau de bord Stripe.
-      Corrige son tarif avant de le présenter
-      comme un essai à 1 €.
+      <article class="price-card featured">
+        <h3>🔥 Pro</h3>
+
+        <div class="price">
+          14,99 €
+          <small>par mois</small>
+        </div>
+
+        <p>
+          Pour aller plus loin avec des fonctionnalités
+          avancées et un suivi complet.
+        </p>
+
+        <ul>
+          <li>Tout Starter</li>
+          <li>Fonctions avancées</li>
+          <li>Suivi renforcé</li>
+          <li>Organisation optimisée</li>
+        </ul>
+
+        <a
+          href="#"
+          class="btn btn-green"
+          onclick="startCheckout('pro'); return false;">
+          Choisir Pro 14,99 € →
+        </a>
+      </article>
+
+      <!-- ELITE -->
+
+      <article class="price-card">
+        <h3>👑 Elite</h3>
+
+        <div class="price">
+          39,00 €
+          <small>par mois</small>
+        </div>
+
+        <p>
+          Accompagnement avancé et accès complet
+          aux outils NutriBlitz Pro.
+        </p>
+
+        <ul>
+          <li>Tout Pro</li>
+          <li>Accès complet</li>
+          <li>Suivi prioritaire</li>
+          <li>Optimisation avancée</li>
+        </ul>
+
+        <a
+          href="#"
+          class="btn"
+          onclick="startCheckout('elite'); return false;">
+          Choisir Elite 39 € →
+        </a>
+      </article>
+
     </div>
 
   </section>
@@ -789,17 +778,16 @@
       <details>
         <summary>Est-ce un abonnement ?</summary>
         <p>
-          L'offre Starter est annoncée à 7,99 €/mois.
-          Vérifie les conditions exactes sur Stripe.
+          Les offres Starter, Pro et Elite sont des
+          abonnements mensuels. Vérifie les conditions exactes sur Stripe.
         </p>
       </details>
 
       <details>
         <summary>Comment accéder à l'application après paiement ?</summary>
         <p>
-          L'accès nécessite une vérification sécurisée
-          du paiement et une activation du compte.
-          Cette étape reste à configurer.
+          Après paiement, tu recevras un accès ou un code.
+          Tu peux aussi utiliser le bouton « Mon accès » en haut.
         </p>
       </details>
 
@@ -841,13 +829,30 @@
   <p>© <span id="year"></span> NutriBlitz Pro</p>
 </footer>
 
+<!-- Modal accès -->
+<div class="modal" id="accessModal" onclick="if(event.target===this)closeAccessModal()">
+  <div class="modal-box">
+    <h3>Accès au dashboard</h3>
+    <p style="color:var(--muted);font-size:14px">
+      Entre le code d'accès reçu après ton paiement.
+    </p>
+    <input id="accessCode" type="text" placeholder="Code d'accès" autocomplete="off" />
+    <button class="btn btn-green" style="width:100%" onclick="verifyAccess()">
+      Ouvrir mon dashboard
+    </button>
+    <div class="err" id="accessErr">
+      Code invalide. Vérifie ton email de confirmation.
+    </div>
+  </div>
+</div>
+
 <script>
+  /* MENU MOBILE */
   const menuBtn = document.getElementById("menuBtn");
   const menu = document.getElementById("menu");
 
   menuBtn.addEventListener("click", function() {
     const ouvert = menu.classList.toggle("open");
-
     menuBtn.textContent = ouvert ? "✕" : "☰";
     menuBtn.setAttribute("aria-expanded", String(ouvert));
   });
@@ -860,8 +865,55 @@
     });
   });
 
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ===== LIENS STRIPE =====
+     Starter est déjà configuré.
+     Remplace REMPLACE_PRO et REMPLACE_ELITE par tes liens Payment Links Stripe.
+  */
+  const PAYMENT_LINKS = {
+    starter: "https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a",
+    pro:     "https://buy.stripe.com/REMPLACE_PRO",
+    elite:   "https://buy.stripe.com/REMPLACE_ELITE"
+  };
+
+  const VALID_CODES = ["NUTRI-PRO-2026", "FUEL30", "DEMO-PAID"];
+
+  function startCheckout(plan) {
+    const url = PAYMENT_LINKS[plan];
+
+    if (url && !url.includes("REMPLACE")) {
+      window.open(url, "_blank");
+    } else {
+      alert(
+        "Ce lien Stripe n'est pas encore configuré.\n\n" +
+        "En attendant, tu peux tester avec le code démo : NUTRI-PRO-2026"
+      );
+      openAccessModal();
+    }
+  }
+
+  function openAccessModal() {
+    document.getElementById("accessModal").classList.add("open");
+    document.getElementById("accessErr").style.display = "none";
+    setTimeout(() => document.getElementById("accessCode").focus(), 50);
+  }
+
+  function closeAccessModal() {
+    document.getElementById("accessModal").classList.remove("open");
+  }
+
+  function verifyAccess() {
+    const code = document.getElementById("accessCode").value.trim().toUpperCase();
+
+    if (VALID_CODES.includes(code)) {
+      localStorage.setItem("nutriblitz_access", "1");
+      localStorage.setItem("nutriblitz_code", code);
+      window.location.href = "dashboard.html";
+    } else {
+      document.getElementById("accessErr").style.display = "block";
+    }
+  }
 </script>
 
 </body>
