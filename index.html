@@ -1597,5 +1597,22 @@ updateDashboard();
 
 </script>
 
-</body>
+</body><!-- CONNEXION SUPABASE -->
+<script type="module">
+  import { createClient } from
+    "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL =
+    "https://dzuwvsfsidnnhisrysga.supabase.co";
+
+  const SUPABASE_KEY =
+    sb_publishable_EmbYKhanQnc9Yq-WgawrrQ_kbIsOQbz
+
+  const supabaseClient = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  window.nutriblitzSupabase = supabaseClient;
+</script>
 </html>
