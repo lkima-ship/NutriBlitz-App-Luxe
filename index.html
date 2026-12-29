@@ -1,920 +1,739 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080c13">
-
-  <title>NutriBlitz Pro | Nutrition & Performance</title>
-
-  <meta name="description"
-        content="NutriBlitz Pro : planification des repas, suivi nutritionnel, calories, macros et organisation sportive.">
-
-  <style>
-    :root {
-      --bg: #080c13;
-      --card: #111b28;
-      --card2: #152235;
-      --line: #294057;
-      --text: #f2f8ff;
-      --muted: #b6c5d7;
-      --green: #22c55e;
-      --lime: #a3e635;
-      --cyan: #22d3ee;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 85% 0%, #16443e, transparent 55%),
-        var(--bg);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; }
-
-    .container {
-      width: 92%;
-      max-width: 1180px;
-      margin: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: #080c13;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .navbar {
-      min-height: 75px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    .logo span { color: var(--lime); }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      align-items: center;
-    }
-
-    nav a {
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    nav a:hover { color: var(--lime); }
-
-    .menu-btn {
-      display: none;
-      background: #1c2d41;
-      color: white;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 23px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #1c2d41;
-      color: white;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 14px 22px;
-      font-weight: bold;
-      text-align: center;
-      transition: .2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.12);
-    }
-
-    .btn-green {
-      background: linear-gradient(120deg, var(--green), var(--lime));
-      color: #07160b;
-      border: none;
-    }
-
-    .hero {
-      min-height: 620px;
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 45px;
-      align-items: center;
-      padding: 70px 0;
-    }
-
-    .badge {
-      display: inline-block;
-      color: var(--lime);
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(40px, 5.5vw, 70px);
-      line-height: 1.1;
-      margin: 20px 0;
-    }
-
-    .hero h1 span { color: var(--lime); }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 28px;
-    }
-
-    .preview {
-      background: var(--card2);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 25px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.35);
-    }
-
-    .preview h3 { margin-top: 0; }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    .kpi {
-      background: #0b121b;
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .kpi small { color: var(--muted); }
-
-    .kpi strong {
-      display: block;
-      font-size: 27px;
-    }
-
-    .meal {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      background: #0b121b;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
-      font-size: 14px;
-    }
-
-    .meal span { color: var(--muted); }
-
-    section {
-      padding: 75px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 38px;
-    }
-
-    .section-title h2 {
-      font-size: clamp(30px, 4vw, 44px);
-      margin: 10px 0;
-    }
-
-    .section-title p {
-      color: var(--muted);
-      max-width: 750px;
-      margin: auto;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      padding: 25px;
-    }
-
-    .card h3 { margin-bottom: 10px; }
-    .card p { color: var(--muted); }
-    .icon { font-size: 33px; }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .step {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 23px;
-    }
-
-    .step-number {
-      color: var(--lime);
-      font-size: 26px;
-      font-weight: bold;
-    }
-
-    .step p { color: var(--muted); }
-
-    .glp {
-      background: linear-gradient(120deg, #102d31, #13291d);
-      border: 1px solid #275954;
-      border-radius: 20px;
-      padding: 35px;
-    }
-
-    .glp p { color: var(--muted); }
-
-    .pricing {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    .price-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .price-card.featured {
-      border: 2px solid var(--green);
-    }
-
-    .price-card h3 {
-      margin-top: 0;
-      font-size: 23px;
-    }
-
-    .price {
-      font-size: 39px;
-      font-weight: 900;
-      margin: 14px 0;
-    }
-
-    .price small {
-      display: block;
-      font-size: 14px;
-      font-weight: normal;
-      color: var(--muted);
-    }
-
-    .price-card p { color: var(--muted); }
-
-    .price-card ul {
-      padding-left: 20px;
-      flex: 1;
-    }
-
-    .price-card li { margin: 11px 0; }
-    .price-card li::marker { color: var(--lime); }
-
-    .price-card .btn {
-      width: 100%;
-      margin-top: 15px;
-    }
-
-    .faq {
-      max-width: 850px;
-      margin: auto;
-    }
-
-    details {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 19px;
-      margin-bottom: 12px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    details p { color: var(--muted); }
-
-    .final-cta {
-      text-align: center;
-      background: linear-gradient(120deg, #102d31, #13291d);
-      border-radius: 20px;
-      padding: 45px 25px;
-    }
-
-    footer {
-      background: #070b11;
-      text-align: center;
-      color: var(--muted);
-      padding: 35px 20px;
-    }
-
-    /* Modal accès */
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.75);
-      display: none;
-      place-items: center;
-      z-index: 200;
-      padding: 20px;
-    }
-
-    .modal.open { display: grid; }
-
-    .modal-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 28px;
-      max-width: 420px;
-      width: 100%;
-    }
-
-    .modal-box h3 { margin-top: 0; }
-
-    .modal-box input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #0b121b;
-      color: white;
-      margin: 12px 0;
-    }
-
-    .err {
-      color: #fca5a5;
-      font-size: 13px;
-      display: none;
-    }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .steps { grid-template-columns: repeat(2, 1fr); }
-      .pricing { grid-template-columns: 1fr; max-width: 520px; }
-
-      .menu-btn { display: block; }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
-        right: 0;
-        background: #080c13;
-        padding: 20px;
-        flex-direction: column;
-        align-items: stretch;
-        border-bottom: 1px solid var(--line);
-      }
-
-      nav.open { display: flex; }
-    }
-
-    @media (max-width: 600px) {
-      .grid,
-      .steps {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: auto;
-        padding: 55px 0;
-      }
-
-      section { padding: 55px 0; }
-
-      .price-card { padding: 22px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080c13">
+
+<title>NutriBlitz Pro | Nutrition & Performance</title>
+
+<meta name="description"
+content="NutriBlitz Pro : suivi des calories, protéines, repas et nutrition sportive. Abonnements Starter, Pro et Elite.">
+
+<style>
+
+:root {
+  --bg: #080c13;
+  --card: #111b28;
+  --card2: #152235;
+  --line: #294057;
+  --text: #f2f8ff;
+  --muted: #b6c5d7;
+  --green: #22c55e;
+  --lime: #a3e635;
+  --cyan: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 85% 0%, #16443e, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: 92%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #080c13;
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: var(--lime);
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+nav a {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--lime);
+}
+
+.menu-btn {
+  display: none;
+  background: #1c2d41;
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 23px;
+}
+
+/* BOUTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1c2d41;
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 14px 22px;
+  font-weight: bold;
+  text-align: center;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.btn-green {
+  background: linear-gradient(120deg, var(--green), var(--lime));
+  color: #07160b;
+  border: none;
+}
+
+/* ACCUEIL */
+
+.hero {
+  min-height: 600px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 45px;
+  align-items: center;
+  padding: 70px 0;
+}
+
+.badge {
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5.5vw, 70px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: var(--lime);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+/* CARTES */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 25px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.icon {
+  font-size: 33px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 75px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-title h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 10px 0;
+}
+
+.section-title p {
+  color: var(--muted);
+  max-width: 750px;
+  margin: auto;
+}
+
+/* TABLEAU DE BORD */
+
+.preview {
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.preview h3 {
+  margin-top: 0;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.kpi {
+  background: #0b121b;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.kpi small {
+  color: var(--muted);
+}
+
+.kpi strong {
+  display: block;
+  font-size: 27px;
+}
+
+/* JAUGES */
+
+.rings {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.ring-card {
+  background: #0b121b;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+.ring {
+  --progress: 0%;
+  --ring-color: var(--green);
+
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    var(--ring-color) var(--progress),
+    #294057 0
+  );
+
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+}
+
+.ring::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  background: #0b121b;
+}
+
+.ring span {
+  grid-area: 1 / 1;
+  z-index: 1;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.ring-card small {
+  color: var(--muted);
+}
+
+/* FORMULAIRE REPAS */
+
+.meal-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.meal-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meal-form input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0b121b;
+  color: white;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.meal-list {
+  padding: 0;
+  list-style: none;
+}
+
+.meal-list li {
+  background: #0b121b;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ETAPES */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.step {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 23px;
+}
+
+.step-number {
+  color: var(--lime);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.step p {
+  color: var(--muted);
+}
+
+/* TARIFS */
+
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.price-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.price-card.featured {
+  border: 2px solid var(--green);
+}
+
+.price-card h3 {
+  font-size: 24px;
+}
+
+.price {
+  font-size: 40px;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.price small {
+  display: block;
+  font-size: 14px;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.price-card p {
+  color: var(--muted);
+}
+
+.price-card ul {
+  padding-left: 20px;
+  flex: 1;
+}
+
+.price-card li {
+  margin: 12px 0;
+}
+
+.price-card li::marker {
+  color: var(--lime);
+}
+
+.price-card .btn {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* FAQ */
+
+.faq {
+  max-width: 850px;
+  margin: auto;
+}
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 19px;
+  margin-bottom: 12px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+details p {
+  color: var(--muted);
+}
+
+/* AUTRES */
+
+.notice {
+  background: #10291d;
+  border: 1px solid #275954;
+  border-radius: 15px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.notice p {
+  color: var(--muted);
+}
+
+footer {
+  background: #070b11;
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 20px;
+}
+
+.status {
+  color: var(--lime);
+  min-height: 24px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pricing {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: auto;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: #080c13;
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav.open {
+    display: flex;
+  }
+}
+
+@media(max-width:600px) {
+
+  .grid,
+  .steps,
+  .meal-form {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 55px 0;
+  }
+
+  section {
+    padding: 55px 0;
+  }
+
+  .rings {
+    gap: 10px;
+  }
+
+  .ring-card {
+    padding: 12px;
+  }
+
+  .ring {
+    width: 105px;
+    height: 105px;
+  }
+
+  .ring::before {
+    width: 78px;
+    height: 78px;
+  }
+
+  .ring span {
+    font-size: 18px;
+  }
+}
+
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="container navbar">
+<div class="container navbar">
 
-    <a href="#accueil" class="logo">
-      🟢 NutriBlitz <span>Pro</span>
-    </a>
+<a href="#accueil" class="logo">
+🟢 NutriBlitz <span>Pro</span>
+</a>
 
-    <button
-      type="button"
-      class="menu-btn"
-      id="menuBtn"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false">
-      ☰
-    </button>
+<button
+  type="button"
+  class="menu-btn"
+  id="menuBtn"
+  aria-label="Ouvrir le menu"
+  aria-expanded="false">
+☰
+</button>
 
-    <nav id="menu">
-      <a href="#accueil">Accueil</a>
-      <a href="#comment">Comment ça marche</a>
-      <a href="#fonctionnalites">Fonctionnalités</a>
-      <a href="#glp1">GLP-1</a>
-      <a href="#tarifs">Tarifs</a>
-      <a href="#faq">FAQ</a>
-      <a href="#" onclick="openAccessModal(); return false;">Mon accès</a>
-    </nav>
+<nav id="menu">
+<a href="#accueil">Accueil</a>
+<a href="#comment">Comment ça marche</a>
+<a href="#fonctionnalites">Fonctionnalités</a>
+<a href="#dashboard">Jauges</a>
+<a href="#tarifs">Tarifs</a>
+<a href="#faq">FAQ</a>
+</nav>
 
-  </div>
+</div>
 </header>
 
 <main class="container">
 
-  <div class="hero" id="accueil">
+<!-- ACCUEIL -->
 
-    <div>
-      <div class="badge">Nutrition • Performance • Sport</div>
+<div class="hero" id="accueil">
 
-      <h1>
-        Organise tes repas.<br>
-        <span>Construis ta routine.</span>
-      </h1>
+<div>
 
-      <p>
-        NutriBlitz Pro t'aide à organiser ton alimentation,
-        suivre tes calories et macros, préparer tes repas
-        et planifier tes courses autour de tes entraînements.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#tarifs" class="btn btn-green">
-          Découvrir les offres →
-        </a>
-
-        <a href="#comment" class="btn">
-          Comment ça marche
-        </a>
-      </div>
-    </div>
-
-    <div class="preview">
-
-      <h3>📊 Aperçu du tableau de bord</h3>
-
-      <p style="color:var(--muted);font-size:13px">
-        Exemple fictif, non personnalisé
-      </p>
-
-      <div class="kpi-grid">
-        <div class="kpi">
-          <small>Calories</small>
-          <strong>2 400</strong>
-          <small>kcal illustratives</small>
-        </div>
-
-        <div class="kpi">
-          <small>Protéines</small>
-          <strong>140 g</strong>
-          <small>Valeur illustrative</small>
-        </div>
-      </div>
-
-      <div class="meal">
-        <b>Petit-déjeuner</b>
-        <span>Repas exemple</span>
-      </div>
-
-      <div class="meal">
-        <b>Déjeuner</b>
-        <span>Repas exemple</span>
-      </div>
-
-      <div class="meal">
-        <b>Dîner</b>
-        <span>Repas exemple</span>
-      </div>
-
-    </div>
-
-  </div>
-
-  <section id="comment">
-
-    <div class="section-title">
-      <div class="badge">Comment ça marche</div>
-      <h2>4 étapes simples</h2>
-    </div>
-
-    <div class="steps">
-
-      <div class="step">
-        <div class="step-number">01</div>
-        <h3>Ton profil</h3>
-        <p>Indique tes préférences et tes objectifs.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">02</div>
-        <h3>Ton planning</h3>
-        <p>Organise tes repas sur plusieurs jours.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">03</div>
-        <h3>Ton suivi</h3>
-        <p>Visualise les apports enregistrés.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">04</div>
-        <h3>Ta révision</h3>
-        <p>Ajuste ton organisation selon tes besoins.</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <section id="fonctionnalites">
-
-    <div class="section-title">
-      <div class="badge">Fonctionnalités</div>
-      <h2>Les outils NutriBlitz</h2>
-      <p>
-        La disponibilité des fonctionnalités dépend
-        de la version de l'application et de l'offre.
-      </p>
-    </div>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="icon">📅</div>
-        <h3>Planning repas</h3>
-        <p>Prépare tes menus sur plusieurs jours.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">📊</div>
-        <h3>Calories & macros</h3>
-        <p>Visualise tes apports alimentaires.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">🛒</div>
-        <h3>Liste de courses</h3>
-        <p>Organise les ingrédients nécessaires.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">🏋️</div>
-        <h3>Sport & nutrition</h3>
-        <p>Organise tes repas autour de tes entraînements.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">📱</div>
-        <h3>Interface mobile</h3>
-        <p>Consulte ton organisation sur téléphone.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">🔄</div>
-        <h3>Suivi régulier</h3>
-        <p>Réévalue ton planning selon tes besoins.</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <section id="glp1">
-
-    <div class="glp">
-      <div class="badge">Nutrition & GLP-1</div>
-
-      <h2>Un accompagnement nutritionnel à adapter</h2>
-
-      <p>
-        Si tu prends Ozempic, Wegovy ou Mounjaro,
-        demande conseil à ton médecin ou diététicien
-        pour adapter ton alimentation.
-      </p>
-
-      <p>
-        NutriBlitz ne remplace pas un suivi médical
-        et ne garantit pas de réduire les effets indésirables.
-      </p>
-    </div>
-
-  </section>
-
-  <section id="tarifs">
-
-    <div class="section-title">
-      <div class="badge">Paiement sécurisé Stripe</div>
-      <h2>Choisis ton abonnement</h2>
-      <p>
-        Trois offres : Starter, Pro et Elite.
-        Paiement sécurisé et annulation possible.
-      </p>
-    </div>
-
-    <div class="pricing">
-
-      <!-- STARTER -->
-
-      <article class="price-card">
-        <h3>💪 Starter</h3>
-
-        <div class="price">
-          7,99 €
-          <small>par mois</small>
-        </div>
-
-        <p>
-          Une formule pour organiser ton alimentation,
-          tes repas et ton suivi nutritionnel.
-        </p>
-
-        <ul>
-          <li>Planning des repas</li>
-          <li>Suivi nutritionnel</li>
-          <li>Calories & macros</li>
-          <li>Organisation des courses</li>
-        </ul>
-
-        <a
-          href="https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a"
-          class="btn"
-          target="_blank"
-          rel="noopener noreferrer">
-          Choisir Starter 7,99 € →
-        </a>
-      </article>
-
-      <!-- PRO (featured) -->
-
-      <article class="price-card featured">
-        <h3>🔥 Pro</h3>
-
-        <div class="price">
-          14,99 €
-          <small>par mois</small>
-        </div>
-
-        <p>
-          Pour aller plus loin avec des fonctionnalités
-          avancées et un suivi complet.
-        </p>
-
-        <ul>
-          <li>Tout Starter</li>
-          <li>Fonctions avancées</li>
-          <li>Suivi renforcé</li>
-          <li>Organisation optimisée</li>
-        </ul>
-
-        <a
-          href="#"
-          class="btn btn-green"
-          onclick="startCheckout('pro'); return false;">
-          Choisir Pro 14,99 € →
-        </a>
-      </article>
-
-      <!-- ELITE -->
-
-      <article class="price-card">
-        <h3>👑 Elite</h3>
-
-        <div class="price">
-          39,00 €
-          <small>par mois</small>
-        </div>
-
-        <p>
-          Accompagnement avancé et accès complet
-          aux outils NutriBlitz Pro.
-        </p>
-
-        <ul>
-          <li>Tout Pro</li>
-          <li>Accès complet</li>
-          <li>Suivi prioritaire</li>
-          <li>Optimisation avancée</li>
-        </ul>
-
-        <a
-          href="#"
-          class="btn"
-          onclick="startCheckout('elite'); return false;">
-          Choisir Elite 39 € →
-        </a>
-      </article>
-
-    </div>
-
-  </section>
-
-  <section id="faq">
-
-    <div class="section-title">
-      <div class="badge">FAQ</div>
-      <h2>Questions fréquentes</h2>
-    </div>
-
-    <div class="faq">
-
-      <details>
-        <summary>Comment payer ?</summary>
-        <p>
-          Clique sur le bouton de ton offre.
-          Tu seras dirigé vers Stripe pour consulter
-          les conditions et effectuer le paiement.
-        </p>
-      </details>
-
-      <details>
-        <summary>Est-ce un abonnement ?</summary>
-        <p>
-          Les offres Starter, Pro et Elite sont des
-          abonnements mensuels. Vérifie les conditions exactes sur Stripe.
-        </p>
-      </details>
-
-      <details>
-        <summary>Comment accéder à l'application après paiement ?</summary>
-        <p>
-          Après paiement, tu recevras un accès ou un code.
-          Tu peux aussi utiliser le bouton « Mon accès » en haut.
-        </p>
-      </details>
-
-      <details>
-        <summary>NutriBlitz remplace-t-il un médecin ?</summary>
-        <p>
-          Non. NutriBlitz est un outil d'organisation
-          nutritionnelle et ne remplace pas un suivi médical.
-        </p>
-      </details>
-
-    </div>
-
-  </section>
-
-  <section>
-
-    <div class="final-cta">
-
-      <h2>Prêt à découvrir NutriBlitz Pro ?</h2>
-
-      <p style="color:var(--muted)">
-        Consulte les offres et les conditions avant de payer.
-      </p>
-
-      <a href="#tarifs" class="btn btn-green">
-        Voir les tarifs →
-      </a>
-
-    </div>
-
-  </section>
-
-</main>
-
-<footer>
-  <h3>🟢 NutriBlitz Pro</h3>
-  <p>Nutrition • Performance • Organisation</p>
-  <p>© <span id="year"></span> NutriBlitz Pro</p>
-</footer>
-
-<!-- Modal accès -->
-<div class="modal" id="accessModal" onclick="if(event.target===this)closeAccessModal()">
-  <div class="modal-box">
-    <h3>Accès au dashboard</h3>
-    <p style="color:var(--muted);font-size:14px">
-      Entre le code d'accès reçu après ton paiement.
-    </p>
-    <input id="accessCode" type="text" placeholder="Code d'accès" autocomplete="off" />
-    <button class="btn btn-green" style="width:100%" onclick="verifyAccess()">
-      Ouvrir mon dashboard
-    </button>
-    <div class="err" id="accessErr">
-      Code invalide. Vérifie ton email de confirmation.
-    </div>
-  </div>
+<div class="badge">
+Nutrition • Performance • Sport
 </div>
 
-<script>
-  /* MENU MOBILE */
-  const menuBtn = document.getElementById("menuBtn");
-  const menu = document.getElementById("menu");
+<h1>
+Organise tes repas.<br>
+<span>Construis ta routine.</span>
+</h1>
 
-  menuBtn.addEventListener("click", function() {
-    const ouvert = menu.classList.toggle("open");
-    menuBtn.textContent = ouvert ? "✕" : "☰";
-    menuBtn.setAttribute("aria-expanded", String(ouvert));
-  });
+<p>
+NutriBlitz Pro t'aide à organiser ton alimentation,
+suivre tes calories et protéines, préparer tes repas
+et planifier ta nutrition sportive.
+</p>
 
-  menu.querySelectorAll("a").forEach(function(lien) {
-    lien.addEventListener("click", function() {
-      menu.classList.remove("open");
-      menuBtn.textContent = "☰";
-      menuBtn.setAttribute("aria-expanded", "false");
-    });
-  });
+<div class="hero-buttons">
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+<a href="#tarifs" class="btn btn-green">
+Découvrir les abonnements →
+</a>
 
-  /* ===== LIENS STRIPE =====
-     Starter est déjà configuré.
-     Remplace REMPLACE_PRO et REMPLACE_ELITE par tes liens Payment Links Stripe.
-  */
-  const PAYMENT_LINKS = {
-    starter: "https://buy.stripe.com/4gM28s4oV4fOcZl7Q57bW0a",
-    pro:     "https://buy.stripe.com/REMPLACE_PRO",
-    elite:   "https://buy.stripe.com/REMPLACE_ELITE"
-  };
+<a href="#dashboard" class="btn">
+Voir les jauges
+</a>
 
-  const VALID_CODES = ["NUTRI-PRO-2026", "FUEL30", "DEMO-PAID"];
+</div>
 
-  function startCheckout(plan) {
-    const url = PAYMENT_LINKS[plan];
+<p style="font-size:14px">
+Abonnements dès 7,99 € par mois.
+</p>
 
-    if (url && !url.includes("REMPLACE")) {
-      window.open(url, "_blank");
-    } else {
-      alert(
-        "Ce lien Stripe n'est pas encore configuré.\n\n" +
-        "En attendant, tu peux tester avec le code démo : NUTRI-PRO-2026"
-      );
-      openAccessModal();
-    }
-  }
+</div>
 
-  function openAccessModal() {
-    document.getElementById("accessModal").classList.add("open");
-    document.getElementById("accessErr").style.display = "none";
-    setTimeout(() => document.getElementById("accessCode").focus(), 50);
-  }
+<div class="preview">
 
-  function closeAccessModal() {
-    document.getElementById("accessModal").classList.remove("open");
-  }
+<h3>📊 Aperçu nutritionnel</h3>
 
-  function verifyAccess() {
-    const code = document.getElementById("accessCode").value.trim().toUpperCase();
+<p style="color:var(--muted);font-size:13px">
+Exemple illustratif
+</p>
 
-    if (VALID_CODES.includes(code)) {
-      localStorage.setItem("nutriblitz_access", "1");
-      localStorage.setItem("nutriblitz_code", code);
-      window.location.href = "dashboard.html";
-    } else {
-      document.getElementById("accessErr").style.display = "block";
-    }
-  }
-</script>
+<div class="kpi-grid">
 
-</body>
-</html>
+<div class="kpi">
+<small>Calories</small>
+<strong>2 400</strong>
+<small>kcal illustratives</small>
+</div>
+
+<div class="kpi">
+<small>Protéines</small>
+<strong>140 g</strong>
+<small>Valeur illustrative</small>
+</div>
+
+</div>
+
+<div class="rings" style="margin-top:20px">
+
+<div class="ring-card">
+<div class="ring" style="--progress:65%">
+<span>65 %</span>
+</div>
+<b>Calories</b>
+</div>
+
+<div class="ring-card">
+<div class="ring"
+style="--progress:70%;--ring-color:var(--cyan)">
+<span>70 %</span>
+</div>
+<b>Protéines</b>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- COMMENT CA MARCHE -->
+
+<section id="comment">
+
+<div class="section-title">
+
+<div class="badge">Comment ça marche</div>
+<h2>4 étapes simples</h2>
+
+</div>
+
+<div class="steps">
+
+<div class="step">
+<div class="step-number">01</div>
+<h3>Choisis ton forfait</h3>
+<p>Starter, Pro ou Elite.</p>
+</div>
+
+<div class="step">
+<div class="step-number">02</div>
+<h3>Paiement Stripe</h3>
+<p>Règle ton abonnement mensuel.</p>
+</div>
+
+<div class="step">
+<div class="step-number">03</div>
+<h3>Ton espace</h3>
+<p>Accède à ton compte après activation sécurisée.</p>
+</
