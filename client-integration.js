@@ -1,6 +1,6 @@
 // Ajouter ce fichier dans index.html avec <script type="module" src="./client-integration.js"></script>
 // Remplacer API_URL par la vraie URL Render apres deploiement.
-const API_URL = 'https://REMPLACER.onrender.com';
+const API_URL = 'https://nutriblitz-api.onrender.com';
 const sb = window.nutriblitzSupabase;
 if (!sb) console.warn('Supabase client non disponible : charger ce module apres son initialisation.');
 async function callApi(path,options={}) {
