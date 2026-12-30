@@ -32,7 +32,118 @@ content="NutriBlitz Pro : suivi des calories, protéines, repas et nutrition spo
 html {
   scroll-behavior: smooth;
 }
+<!-- ESPACE CLIENT NUTRIBLITZ -->
+<section id="espace-client" style="padding:30px 5%;background:#111b28;color:white">
+  <div style="max-width:450px;margin:auto">
 
+    <h2>🔐 Mon compte NutriBlitz</h2>
+
+    <form id="nutriAuthForm">
+
+      <label for="nutriEmail">Adresse e-mail</label>
+      <input
+        id="nutriEmail"
+        type="email"
+        required
+        autocomplete="email"
+        style="width:100%;padding:12px;margin:10px 0"
+      >
+
+      <label for="nutriPassword">Mot de passe</label>
+      <input
+        id="nutriPassword"
+        type="password"
+        minlength="8"
+        required
+        autocomplete="current-password"
+        style="width:100%;padding:12px;margin:10px 0"
+      >
+
+      <button type="submit" id="nutriLogin">
+        Se connecter
+      </button>
+
+      <button type="button" id="nutriSignup">
+        Créer mon compte
+      </button>
+
+    </form>
+
+    <button type="button" id="nutriLogout" hidden>
+      Se déconnecter
+    </button>
+
+    <p id="nutriAuthMessage" role="status"></p>
+
+  </div>
+</section>
+
+<script type="module">
+  const sb = window.nutriblitzSupabase;
+
+  const form = document.getElementById("nutriAuthForm");
+  const message = document.getElementById("nutriAuthMessage");
+  const logout = document.getElementById("nutriLogout");
+
+  async function refreshAuth() {
+    const { data: { user } } = await sb.auth.getUser();
+
+    form.hidden = !!user;
+    logout.hidden = !user;
+
+    if (user) {
+      message.textContent = "✅ Connecté : " + user.email;
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("nutriEmail").value.trim();
+    const password = document.getElementById("nutriPassword").value;
+
+    const { error } = await sb.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    message.textContent = error
+      ? "Connexion impossible. Vérifie tes identifiants."
+      : "✅ Connexion réussie !";
+
+    if (!error) await refreshAuth();
+  });
+
+  document.getElementById("nutriSignup")
+    .addEventListener("click", async () => {
+
+      if (!form.reportValidity()) return;
+
+      const email = document.getElementById("nutriEmail").value.trim();
+      const password = document.getElementById("nutriPassword").value;
+
+      const { error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo:
+            "https://lkima-ship.github.io/NutriBlitz-App-Luxe/"
+        }
+      });
+
+      message.textContent = error
+        ? "Inscription impossible : " + error.message
+        : "✅ Vérifie ton e-mail pour confirmer ton compte.";
+    });
+
+  logout.addEventListener("click", async () => {
+    await sb.auth.signOut();
+    message.textContent = "Déconnecté.";
+    await refreshAuth();
+  });
+
+  await refreshAuth();
+</script>
 body {
   margin: 0;
   background:
