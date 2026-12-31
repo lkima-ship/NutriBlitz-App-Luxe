@@ -1,49 +1,438 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080c13"><meta name="description" content="NutriBlitz Pro : nutrition, calories, macros et abonnements Starter, Pro et Elite.">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080c13">
+<meta name="description" content="NutriBlitz Pro : nutrition, calories, macros et abonnements sportifs.">
 <title>NutriBlitz Pro | Nutrition & Performance</title>
+
 <style>
-:root{--bg:#080c13;--card:#111b28;--line:#294057;--text:#f2f8ff;--muted:#b6c5d7;--lime:#a3e635;--green:#22c55e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#16443e,transparent 55%),var(--bg);color:var(--text);font:16px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.container{width:92%;max-width:1160px;margin:auto}
-header{position:sticky;top:0;z-index:5;background:#080c13;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:72px}.logo{font-weight:900;font-size:23px}.logo span,.badge{color:var(--lime)}nav{display:flex;gap:17px;flex-wrap:wrap}nav a{font-size:14px;font-weight:700}.menu{display:none}.btn{display:inline-block;padding:12px 19px;border:1px solid var(--line);border-radius:10px;background:#1c2d41;color:white;font-weight:bold;text-align:center}.btn-green{background:linear-gradient(110deg,var(--green),var(--lime));border:0;color:#07160b}.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;padding:75px 0}.hero h1{font-size:clamp(36px,5vw,66px);line-height:1.12;margin:20px 0}.hero h1 span{color:var(--lime)}p{color:var(--muted)}.badge{font-size:13px;text-transform:uppercase;letter-spacing:2px;font-weight:800}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.card,.preview,.price-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.preview{background:#152235}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.steps .card strong{color:var(--lime);font-size:26px}section{padding:65px 0;border-top:1px solid var(--line)}.heading{text-align:center;margin-bottom:32px}.heading h2{font-size:clamp(28px,4vw,42px);margin:8px 0}.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.ring-card{background:#0b121b;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}.ring{--progress:0%;--ring-color:var(--green);width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--ring-color) var(--progress),#294057 0);display:grid;place-items:center;margin:0 auto 12px}.ring:before{content:"";grid-area:1/1;width:82px;height:82px;border-radius:50%;background:#0b121b}.ring span{grid-area:1/1;z-index:1;font-weight:800}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fields label{display:flex;flex-direction:column;gap:5px}.fields input,.auth input{background:#0b121b;color:white;border:1px solid var(--line);border-radius:9px;padding:12px;width:100%}.wide{grid-column:1/-1}.meal-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.price-card{display:flex;flex-direction:column}.price-card.featured{border:2px solid var(--green)}.price{font-size:39px;font-weight:900}.price small{display:block;font-size:14px;font-weight:normal;color:var(--muted)}.price-card ul{flex:1;padding-left:22px}.price-card li{margin:9px 0}.price-card li::marker{color:var(--lime)}.price-card .btn{width:100%}.notice{background:#10291d;border:1px solid #275954;border-radius:15px;padding:22px;margin-top:20px}.auth{max-width:560px;margin:auto}.auth label{display:block;margin:12px 0}.auth .actions{margin-bottom:10px}.status{color:var(--lime);min-height:26px}details{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:10px;margin:10px 0}summary{cursor:pointer;font-weight:bold}footer{text-align:center;padding:30px;background:#070b11}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.pricing,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.rings{grid-template-columns:repeat(2,minmax(0,1fr))}.menu{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#080c13;padding:18px;flex-direction:column}nav.open{display:flex}}
-@media(max-width:620px){.pricing,.grid,.steps,.fields{grid-template-columns:1fr}.hero{padding:45px 0}.card,.price-card{padding:19px}section{padding:45px 0}.ring{width:95px;height:95px}.ring:before{width:70px;height:70px}}
+:root {
+  --bg:#080c13;
+  --card:#111b28;
+  --line:#294057;
+  --text:#f2f8ff;
+  --muted:#b6c5d7;
+  --lime:#a3e635;
+  --green:#22c55e;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 85% 0%,#16443e,transparent 55%),var(--bg);
+  color:var(--text);
+  font:16px/1.6 Arial,sans-serif;
+}
+
+a { color:inherit; text-decoration:none; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.55; cursor:not-allowed; }
+
+.container {
+  width:92%;
+  max-width:1160px;
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#080c13;
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  min-height:72px;
+}
+
+.logo {
+  font-weight:900;
+  font-size:23px;
+}
+
+.logo span,.badge { color:var(--lime); }
+
+nav {
+  display:flex;
+  gap:17px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  font-size:14px;
+  font-weight:700;
+}
+
+.menu { display:none; }
+
+.btn {
+  display:inline-block;
+  padding:12px 19px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#1c2d41;
+  color:white;
+  font-weight:bold;
+  text-align:center;
+}
+
+.btn-green {
+  background:linear-gradient(110deg,var(--green),var(--lime));
+  border:0;
+  color:#07160b;
+}
+
+.btn:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline:3px solid var(--lime);
+  outline-offset:2px;
+}
+
+.hero {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:35px;
+  padding:75px 0;
+}
+
+.hero h1 {
+  font-size:clamp(36px,5vw,66px);
+  line-height:1.12;
+  margin:20px 0;
+}
+
+.hero h1 span { color:var(--lime); }
+
+p { color:var(--muted); }
+
+.badge {
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+.card,.preview,.price-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+}
+
+.preview { background:#152235; }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+
+section {
+  padding:65px 0;
+  border-top:1px solid var(--line);
+  scroll-margin-top:75px;
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:32px;
+}
+
+.heading h2 {
+  font-size:clamp(28px,4vw,42px);
+  margin:8px 0;
+}
+
+.rings {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+
+.ring-card {
+  background:#0b121b;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+}
+
+.ring {
+  --progress:0%;
+  --ring-color:var(--green);
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:conic-gradient(var(--ring-color) var(--progress),#294057 0);
+  display:grid;
+  place-items:center;
+  margin:0 auto 12px;
+}
+
+.ring:before {
+  content:"";
+  grid-area:1/1;
+  width:82px;
+  height:82px;
+  border-radius:50%;
+  background:#0b121b;
+}
+
+.ring span {
+  grid-area:1/1;
+  z-index:1;
+  font-weight:800;
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.fields label {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.fields input,.auth input {
+  background:#0b121b;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:12px;
+  width:100%;
+}
+
+.wide { grid-column:1/-1; }
+
+.meal-item {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  padding:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.pricing {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+
+.price-card {
+  display:flex;
+  flex-direction:column;
+}
+
+.price-card.featured {
+  border:2px solid var(--green);
+}
+
+.price {
+  font-size:39px;
+  font-weight:900;
+}
+
+.price small {
+  display:block;
+  font-size:14px;
+  font-weight:normal;
+  color:var(--muted);
+}
+
+.price-card ul {
+  flex:1;
+  padding-left:22px;
+}
+
+.price-card li { margin:9px 0; }
+.price-card li::marker { color:var(--lime); }
+.price-card .btn { width:100%; }
+
+.notice {
+  background:#10291d;
+  border:1px solid #275954;
+  border-radius:15px;
+  padding:22px;
+  margin-top:20px;
+}
+
+.auth { max-width:560px; margin:auto; }
+.auth label { display:block; margin:12px 0; }
+.auth .actions { margin-bottom:10px; }
+
+.status {
+  color:var(--lime);
+  min-height:26px;
+  overflow-wrap:anywhere;
+}
+
+.status.error { color:#fca5a5; }
+.status.success { color:#a3e635; }
+
+details {
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:10px;
+  margin:10px 0;
+}
+
+summary {
+  cursor:pointer;
+  font-weight:bold;
+}
+
+footer {
+  text-align:center;
+  padding:30px;
+  background:#070b11;
+}
+
+[hidden] { display:none!important; }
+
+@media(max-width:900px) {
+  .hero { grid-template-columns:1fr; }
+  .pricing,.grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .rings { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .menu { display:block; }
+
+  nav {
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    right:0;
+    background:#080c13;
+    padding:18px;
+    flex-direction:column;
+  }
+
+  nav.open { display:flex; }
+}
+
+@media(max-width:620px) {
+  .pricing,.grid,.fields { grid-template-columns:1fr; }
+  .hero { padding:45px 0; }
+  .card,.price-card { padding:19px; }
+  section { padding:45px 0; }
+  .ring { width:95px; height:95px; }
+  .ring:before { width:70px; height:70px; }
+  .actions .btn { max-width:100%; }
+}
 </style>
 </head>
+
 <body>
-<header><div class="container nav"><a class="logo" href="#accueil">🟢 NutriBlitz <span>Pro</span></a><button id="menuBtn" class="btn menu" type="button" aria-expanded="false">☰</button><nav id="menu"><a href="#accueil">Accueil</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#demo">Jauges</a><a href="#tarifs">Tarifs</a><a href="#espace-client">Mon compte</a><a href="#faq">FAQ</a></nav></div></header>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#accueil">
+      🟢 NutriBlitz <span>Pro</span>
+    </a>
+
+    <button id="menuBtn" class="btn menu" type="button" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav id="menu">
+      <a href="#accueil">Accueil</a>
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#demo">Jauges</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#espace-client">Mon compte</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
 <main class="container">
-<div id="accueil" class="hero"><div><div class="badge">Nutrition • Performance • Sport</div><h1>Organise tes repas.<br><span>Construis ta routine.</span></h1><p>Planifie tes repas, suis tes calories et tes protéines et organise ta nutrition sportive.</p><div class="actions"><a class="btn btn-green" href="#tarifs">Découvrir les abonnements →</a><a class="btn" href="#espace-client">Créer mon compte</a></div><p>À partir de 7,99 € par mois, sans essai à 1 €.</p></div><div class="preview"><h2>📊 Aperçu nutritionnel</h2><p>Exemple fictif non personnalisé</p><div class="rings" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="ring-card"><div class="ring" style="--progress:65%"><span>65 %</span></div>Calories</div><div class="ring-card"><div class="ring" style="--progress:70%;--ring-color:#22d3ee"><span>70 %</span></div>Protéines</div></div></div></div>
-<section id="fonctionnalites"><div class="heading"><div class="badge">Fonctionnalités</div><h2>Les outils NutriBlitz</h2><p>La disponibilité dépend de l'offre et des fonctions réellement activées.</p></div><div class="grid"><div class="card"><h3>📅 Planning repas</h3><p>Prépare tes menus.</p></div><div class="card"><h3>📊 Calories & macros</h3><p>Calories, protéines, glucides et lipides.</p></div><div class="card"><h3>🛒 Courses</h3><p>Organise les ingrédients.</p></div><div class="card"><h3>🏋️ Sport</h3><p>Planifie tes repas autour de l'entraînement.</p></div><div class="card"><h3>📸 Photo Meal IA</h3><p>Fonctionnalité prévue, IA non connectée.</p></div><div class="card"><h3>📱 Mobile</h3><p>Interface adaptée aux téléphones.</p></div></div></section>
-<section id="demo"><div class="heading"><div class="badge">Démonstration gratuite</div><h2>📊 Jauges nutritionnelles</h2><p>Valeurs manuelles fictives. Ce module n'est pas le dashboard payant.</p></div><div class="rings"><div class="ring-card"><div class="ring" id="calRing"><span id="calPercent">0 %</span></div>🔥 Calories<br><small id="calText">0 / 2400 kcal</small></div><div class="ring-card"><div class="ring" id="proteinRing" style="--ring-color:#22d3ee"><span id="proteinPercent">0 %</span></div>💪 Protéines<br><small id="proteinText">0 / 140 g</small></div><div class="ring-card"><div class="ring" id="carbRing" style="--ring-color:#f59e0b"><span id="carbPercent">0 %</span></div>🍚 Glucides<br><small id="carbText">0 / 250 g</small></div><div class="ring-card"><div class="ring" id="fatRing" style="--ring-color:#c084fc"><span id="fatPercent">0 %</span></div>🥑 Lipides<br><small id="fatText">0 / 70 g</small></div></div><div class="card" style="margin-top:20px"><h3>🍽️ Ajouter un repas de démonstration</h3><form id="mealForm" class="fields"><label class="wide">Nom du repas<input id="mealName" maxlength="70" required></label><label>Calories<input id="mealCalories" type="number" min="0" max="10000" required></label><label>Protéines (g)<input id="mealProtein" type="number" min="0" max="1000" step="0.1" required></label><label>Glucides (g)<input id="mealCarbs" type="number" min="0" max="1000" step="0.1" required></label><label>Lipides (g)<input id="mealFat" type="number" min="0" max="1000" step="0.1" required></label><button class="btn btn-green wide" type="submit">Ajouter le repas</button></form><p id="mealStatus" class="status" role="status"></p><div id="mealList"></div><button id="resetMeals" class="btn" type="button">Réinitialiser</button></div></section>
-<section id="tarifs"><div class="heading"><div class="badge">Paiement Stripe</div><h2>Choisis ton abonnement</h2><p>Connecte-toi avant de payer. Aucun essai à 1 €.</p></div><div class="pricing"><article class="price-card"><h3>💪 Starter</h3><div class="price">7,99 €<small>par mois</small></div><p>Pour démarrer ton suivi nutritionnel.</p><ul><li>Planning alimentaire</li><li>Calories et macros</li><li>Jauges protéines</li><li>Suivi des repas</li></ul><button class="btn" type="button" data-plan="starter">Choisir Starter 7,99 € →</button></article><article class="price-card featured"><h3>🔥 Pro</h3><div class="price">14,99 €<small>par mois</small></div><p>Pour un suivi avancé.</p><ul><li>Tout Starter</li><li>Objectifs personnalisés (prévus)</li><li>Statistiques avancées (prévues)</li><li>Historique enrichi (prévu)</li></ul><button class="btn btn-green" type="button" data-plan="pro">Choisir Pro 14,99 € →</button></article><article class="price-card"><h3>👑 Elite</h3><div class="price">39 €<small>par mois</small></div><p>Pour les outils premium.</p><ul><li>Tout Pro</li><li>Photo Meal IA (prévue)</li><li>Analyse avancée (prévue)</li><li>Fonctions premium (prévues)</li></ul><button class="btn" type="button" data-plan="elite">Choisir Elite 39 € →</button></article></div><div class="notice"><strong>🔐 Paiement et accès</strong><p>Le paiement doit être confirmé par Stripe et vérifié par le serveur. Les fonctions payantes et les clients existants nécessitent encore des tests d'intégration. Ne paie pas pour tester en production.</p></div></section>
-<section id="espace-client"><div class="heading"><div class="badge">Connexion sécurisée</div><h2>🔐 Mon compte NutriBlitz</h2></div><div class="card auth"><form id="nutriAuthForm"><label>Adresse e-mail<input id="nutriEmail" type="email" autocomplete="email" required></label><label>Mot de passe<input id="nutriPassword" type="password" autocomplete="current-password" minlength="8" required></label><div class="actions"><button class="btn btn-green" type="submit">Se connecter</button><button class="btn" id="nutriSignup" type="button">Créer mon compte</button></div></form><div id="connectedPanel" hidden><p id="connectedEmail"></p><p id="subscriptionInfo" role="status"></p><div class="actions"><button class="btn btn-green" id="openDashboard" type="button">Mon dashboard</button><button class="btn" id="manageSubscription" type="button">Gérer mon abonnement</button><button class="btn" id="nutriLogout" type="button">Se déconnecter</button></div></div><p id="nutriAuthMessage" class="status" role="status"></p></div></section>
-<section id="glp1"><div class="notice"><h2>Nutrition & GLP-1</h2><p>Si tu prends Ozempic, Wegovy ou Mounjaro, demande conseil à un professionnel de santé. NutriBlitz ne remplace pas un suivi médical.</p></div></section>
-<section id="faq"><div class="heading"><h2>Questions fréquentes</h2></div><details><summary>Comment payer ?</summary><p>Crée ton compte, confirme ton e-mail, connecte-toi et sélectionne ton forfait.</p></details><details><summary>Est-ce un abonnement ?</summary><p>Oui, les trois offres sont mensuelles. Vérifie les conditions affichées sur Stripe avant de payer.</p></details><details><summary>Comment accéder à l'application ?</summary><p>Après paiement, reconnecte-toi. Le serveur doit confirmer ton abonnement avant l'accès aux fonctionnalités payantes.</p></details><details><summary>Photo Meal IA est-il actif ?</summary><p>Non, l'analyse par photo reste à développer.</p></details></section>
-</main><footer>🟢 NutriBlitz Pro • Nutrition • Performance • Organisation<br>© <span id="year"></span></footer>
-<script>
-'use strict';
-const menuBtn=document.getElementById('menuBtn'),menu=document.getElementById('menu');menuBtn.addEventListener('click',()=>{const opened=menu.classList.toggle('open');menuBtn.textContent=opened?'✕':'☰';menuBtn.setAttribute('aria-expanded',String(opened))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuBtn.textContent='☰';menuBtn.setAttribute('aria-expanded','false')}));document.getElementById('year').textContent=new Date().getFullYear();
-const meals=[],goals={calories:2400,protein:140,carbs:250,fat:70},names={calories:'cal',protein:'protein',carbs:'carb',fat:'fat'};
-function updateDashboard(){const totals={calories:0,protein:0,carbs:0,fat:0};for(const meal of meals)for(const k of Object.keys(totals))totals[k]+=meal[k];for(const k of Object.keys(totals)){const p=Math.round(totals[k]/goals[k]*100),prefix=names[k];document.getElementById(prefix+'Ring').style.setProperty('--progress',Math.min(100,p)+'%');document.getElementById(prefix+'Percent').textContent=p+' %';document.getElementById(prefix+'Text').textContent=Number(totals[k].toFixed(1))+' / '+goals[k]+(k==='calories'?' kcal':' g')}const list=document.getElementById('mealList');list.replaceChildren();meals.forEach((m,i)=>{const div=document.createElement('div'),text=document.createElement('span'),btn=document.createElement('button');div.className='meal-item';text.textContent=m.name+' • '+m.calories+' kcal • '+m.protein+' g protéines';btn.type='button';btn.className='btn';btn.textContent='Retirer';btn.addEventListener('click',()=>{meals.splice(i,1);updateDashboard()});div.append(text,btn);list.append(div)})}
-document.getElementById('mealForm').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget,name=document.getElementById('mealName').value.trim(),meal={name};if(!name)return;for(const [key,id] of Object.entries({calories:'mealCalories',protein:'mealProtein',carbs:'mealCarbs',fat:'mealFat'})){const input=document.getElementById(id),v=Number(input.value);if(input.value===''||!Number.isFinite(v)||v<0||v>Number(input.max)){document.getElementById('mealStatus').textContent='Valeurs invalides';return}meal[key]=v}if(meals.length>=30){document.getElementById('mealStatus').textContent='Limite de 30 repas';return}meals.push(meal);updateDashboard();form.reset();document.getElementById('mealStatus').textContent='Repas ajouté'});document.getElementById('resetMeals').addEventListener('click',()=>{meals.length=0;updateDashboard()});updateDashboard();
-</script>
-<script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-const sb=createClient('https://dzuwvsfsidnnhisrysga.supabase.co','sb_publishable_EmbYKhanQnc9Yq-WgawrrQ_kbIsOQbz');
-window.nutriblitzSupabase=sb;
-await import('./client-integration.js');
-const form=document.getElementById('nutriAuthForm'),msg=document.getElementById('nutriAuthMessage'),panel=document.getElementById('connectedPanel');
-async function refresh(){try{const {data:{user},error}=await sb.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')console.warn(error.message);form.hidden=!!user;panel.hidden=!user;if(user){document.getElementById('connectedEmail').textContent='Connecté : '+user.email;const info=await window.nutriblitzAccess();document.getElementById('subscriptionInfo').textContent=info.access?'Abonnement actif : '+info.plan.toUpperCase():info.error?'Vérification indisponible : '+info.error:'Aucun abonnement actif';}}catch(e){msg.textContent='Connexion indisponible : '+e.message}}
-form.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Connexion…';const {error}=await sb.auth.signInWithPassword({email:document.getElementById('nutriEmail').value.trim(),password:document.getElementById('nutriPassword').value});msg.textContent=error?'Connexion impossible : '+error.message:'Connexion réussie';if(!error)await refresh()});
-document.getElementById('nutriSignup').addEventListener('click',async()=>{if(!form.reportValidity())return;msg.textContent='Inscription…';const {error}=await sb.auth.signUp({email:document.getElementById('nutriEmail').value.trim(),password:document.getElementById('nutriPassword').value,options:{emailRedirectTo:location.origin+location.pathname}});msg.textContent=error?'Inscription impossible : '+error.message:'Vérifie ton e-mail pour confirmer ton compte.'});
-document.getElementById('nutriLogout').addEventListener('click',async()=>{await sb.auth.signOut();msg.textContent='Déconnecté';await refresh()});
-document.querySelectorAll('[data-plan]').forEach(btn=>btn.addEventListener('click',async()=>{const {data:{session}}=await sb.auth.getSession();if(!session){msg.textContent='Connecte-toi avant de choisir un forfait.';location.hash='espace-client';return}await window.nutriblitzCheckout(btn.dataset.plan)}));
-document.getElementById('manageSubscription').addEventListener('click',()=>window.nutriblitzPortal());
-document.getElementById('openDashboard').addEventListener('click',async()=>{const info=await window.nutriblitzAccess();if(info.access)location.href='./dashboard.html';else msg.textContent='Abonnement actif requis pour accéder au dashboard.'});
-await refresh();
-</script>
-</body></html>
+
+<div id="accueil" class="hero">
+  <div>
+    <div class="badge">Nutrition • Performance • Sport</div>
+
+    <h1>
+      Organise tes repas.<br>
+      <span>Construis ta routine.</span>
+    </h1>
+
+    <p>
+      Planifie tes repas, suis tes calories et tes protéines
+      et organise ta nutrition sportive.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-green" href="#tarifs">
+        Découvrir les abonnements →
+      </a>
+
+      <a class="btn" href="#espace-client">
+        Créer mon compte
+      </a>
+    </div>
+
+    <p>À partir de 7,99 € par mois. Aucun essai payant.</p>
+  </div>
+
+  <div class="preview">
+    <h2>📊 Aperçu nutritionnel</h2>
+    <p>Exemple fictif non personnalisé</p>
+
+    <div class="rings" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="ring-card">
+        <div class="ring" style="--progress:65%">
+          <span>65 %</span>
+        </div>
+        Calories
+      </div>
+
+      <div class="ring-card">
+        <div class="ring" style="--progress:70%;--ring-color:#22d3ee">
+          <span>70 %</span>
+        </div>
+        Protéines
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="fonctionnalites">
+  <div class="heading">
+    <div class="badge">Fonctionnalités</div>
+    <h2>Les outils NutriBlitz</h2>
+    <p>Les fonctionnalités disponibles dépendent de ton abonnement.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>📅 Planning repas</h3>
+      <p>Prépare tes menus et organise tes journées.</p>
+    </div>
+
+    <div class="card">
+      <h3>📊 Calories & macros</h3>
+      <p>Calories, protéines, 
