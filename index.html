@@ -435,4 +435,988 @@ footer {
 
     <div class="card">
       <h3>📊 Calories & macros</h3>
-      <p>Calories, protéines, 
+      <p>Calories, protéines, glucides et lipides.</p>
+    </div>
+
+    <div class="card">
+      <h3>🛒 Courses</h3>
+      <p>Organise tes ingrédients et tes achats.</p>
+    </div>
+
+    <div class="card">
+      <h3>🏋️ Sport</h3>
+      <p>Planifie tes repas autour de l'entraînement.</p>
+    </div>
+
+    <div class="card">
+      <h3>📸 Photo Meal IA</h3>
+      <p>Fonctionnalité prévue, pas encore activée.</p>
+    </div>
+
+    <div class="card">
+      <h3>📱 Mobile</h3>
+      <p>Interface adaptée aux téléphones.</p>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="heading">
+    <div class="badge">Démonstration gratuite</div>
+    <h2>📊 Jauges nutritionnelles</h2>
+    <p>
+      Démonstration avec des valeurs manuelles.
+      Ce module ne donne pas accès aux fonctionnalités payantes.
+    </p>
+  </div>
+
+  <div class="rings">
+    <div class="ring-card">
+      <div class="ring" id="calRing">
+        <span id="calPercent">0 %</span>
+      </div>
+      🔥 Calories<br>
+      <small id="calText">0 / 2400 kcal</small>
+    </div>
+
+    <div class="ring-card">
+      <div class="ring" id="proteinRing" style="--ring-color:#22d3ee">
+        <span id="proteinPercent">0 %</span>
+      </div>
+      💪 Protéines<br>
+      <small id="proteinText">0 / 140 g</small>
+    </div>
+
+    <div class="ring-card">
+      <div class="ring" id="carbRing" style="--ring-color:#f59e0b">
+        <span id="carbPercent">0 %</span>
+      </div>
+      🍚 Glucides<br>
+      <small id="carbText">0 / 250 g</small>
+    </div>
+
+    <div class="ring-card">
+      <div class="ring" id="fatRing" style="--ring-color:#c084fc">
+        <span id="fatPercent">0 %</span>
+      </div>
+      🥑 Lipides<br>
+      <small id="fatText">0 / 70 g</small>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>🍽️ Ajouter un repas de démonstration</h3>
+
+    <form id="mealForm" class="fields">
+      <label class="wide">
+        Nom du repas
+        <input id="mealName" maxlength="70" required>
+      </label>
+
+      <label>
+        Calories
+        <input id="mealCalories" type="number" min="0" max="10000" required>
+      </label>
+
+      <label>
+        Protéines (g)
+        <input id="mealProtein" type="number" min="0" max="1000" step="0.1" required>
+      </label>
+
+      <label>
+        Glucides (g)
+        <input id="mealCarbs" type="number" min="0" max="1000" step="0.1" required>
+      </label>
+
+      <label>
+        Lipides (g)
+        <input id="mealFat" type="number" min="0" max="1000" step="0.1" required>
+      </label>
+
+      <button class="btn btn-green wide" type="submit">
+        Ajouter le repas
+      </button>
+    </form>
+
+    <p id="mealStatus" class="status" role="status"></p>
+    <div id="mealList"></div>
+
+    <button id="resetMeals" class="btn" type="button">
+      Réinitialiser
+    </button>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="heading">
+    <div class="badge">Paiement Stripe</div>
+    <h2>Choisis ton abonnement</h2>
+    <p>Crée ton compte et connecte-toi avant de payer.</p>
+  </div>
+
+  <div class="pricing">
+
+    <article class="price-card">
+      <h3>💪 Starter</h3>
+
+      <div class="price">
+        7,99 €
+        <small>par mois</small>
+      </div>
+
+      <p>Pour démarrer ton suivi nutritionnel.</p>
+
+      <ul>
+        <li>Planning alimentaire</li>
+        <li>Calories et macros</li>
+        <li>Jauges protéines</li>
+        <li>Suivi des repas</li>
+      </ul>
+
+      <button class="btn" type="button" data-plan="starter">
+        Choisir Starter 7,99 € →
+      </button>
+    </article>
+
+    <article class="price-card featured">
+      <h3>🔥 Pro</h3>
+
+      <div class="price">
+        14,99 €
+        <small>par mois</small>
+      </div>
+
+      <p>Pour un suivi avancé.</p>
+
+      <ul>
+        <li>Tout Starter</li>
+        <li>Objectifs personnalisés (prévus)</li>
+        <li>Statistiques avancées (prévues)</li>
+        <li>Historique enrichi (prévu)</li>
+      </ul>
+
+      <button class="btn btn-green" type="button" data-plan="pro">
+        Choisir Pro 14,99 € →
+      </button>
+    </article>
+
+    <article class="price-card">
+      <h3>👑 Elite</h3>
+
+      <div class="price">
+        39 €
+        <small>par mois</small>
+      </div>
+
+      <p>Pour les outils premium.</p>
+
+      <ul>
+        <li>Tout Pro</li>
+        <li>Photo Meal IA (prévue)</li>
+        <li>Analyse avancée (prévue)</li>
+        <li>Fonctions premium (prévues)</li>
+      </ul>
+
+      <button class="btn" type="button" data-plan="elite">
+        Choisir Elite 39 € →
+      </button>
+    </article>
+
+  </div>
+
+  <div class="notice">
+    <strong>🔐 Paiement et accès</strong>
+    <p>
+      L'accès payant nécessite un abonnement confirmé par Stripe
+      et vérifié par notre serveur.
+    </p>
+    <p>
+      L'intégration des paiements est encore en cours de vérification.
+      N'effectue pas de paiement réel pour tester.
+    </p>
+  </div>
+</section>
+
+<section id="espace-client">
+  <div class="heading">
+    <div class="badge">Connexion sécurisée</div>
+    <h2>🔐 Mon compte NutriBlitz</h2>
+    <p>Crée ton compte gratuitement. Les fonctionnalités premium nécessitent un abonnement.</p>
+  </div>
+
+  <div class="card auth">
+
+    <form id="nutriAuthForm">
+      <label>
+        Adresse e-mail
+        <input
+          id="nutriEmail"
+          type="email"
+          autocomplete="email"
+          required
+        >
+      </label>
+
+      <label>
+        Mot de passe
+        <input
+          id="nutriPassword"
+          type="password"
+          autocomplete="current-password"
+          minlength="8"
+          required
+        >
+      </label>
+
+      <div class="actions">
+        <button
+          class="btn btn-green"
+          id="nutriLogin"
+          type="submit"
+        >
+          Se connecter
+        </button>
+
+        <button
+          class="btn"
+          id="nutriSignup"
+          type="button"
+        >
+          Créer mon compte
+        </button>
+      </div>
+
+      <button
+        class="btn"
+        id="nutriResetPassword"
+        type="button"
+      >
+        Mot de passe oublié ?
+      </button>
+    </form>
+
+    <div id="connectedPanel" hidden>
+      <h3>✅ Mon espace client</h3>
+
+      <p id="connectedEmail"></p>
+
+      <p id="subscriptionInfo" role="status"></p>
+
+      <div class="actions">
+        <button
+          class="btn btn-green"
+          id="openDashboard"
+          type="button"
+        >
+          Mon dashboard
+        </button>
+
+        <button
+          class="btn"
+          id="manageSubscription"
+          type="button"
+        >
+          Gérer mon abonnement
+        </button>
+
+        <button
+          class="btn"
+          id="nutriLogout"
+          type="button"
+        >
+          Se déconnecter
+        </button>
+      </div>
+    </div>
+
+    <p
+      id="nutriAuthMessage"
+      class="status"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+  </div>
+</section>
+
+<section id="glp1">
+  <div class="notice">
+    <h2>Nutrition & GLP-1</h2>
+    <p>
+      Si tu prends Ozempic, Wegovy ou Mounjaro,
+      demande conseil à un professionnel de santé.
+      NutriBlitz ne remplace pas un suivi médical.
+    </p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="heading">
+    <h2>Questions fréquentes</h2>
+  </div>
+
+  <details>
+    <summary>Comment créer mon compte ?</summary>
+    <p>
+      Saisis ton adresse e-mail et un mot de passe
+      d'au moins 8 caractères, puis clique sur
+      « Créer mon compte ».
+    </p>
+  </details>
+
+  <details>
+    <summary>Comment payer ?</summary>
+    <p>
+      Crée ton compte, confirme ton adresse e-mail si nécessaire,
+      connecte-toi et sélectionne ton abonnement.
+    </p>
+  </details>
+
+  <details>
+    <summary>Est-ce un abonnement ?</summary>
+    <p>
+      Oui, les trois offres sont mensuelles.
+      Vérifie les conditions affichées sur Stripe avant de payer.
+    </p>
+  </details>
+
+  <details>
+    <summary>Comment accéder à l'application ?</summary>
+    <p>
+      Après paiement, reconnecte-toi.
+      Le serveur doit confirmer ton abonnement
+      avant l'accès aux fonctionnalités payantes.
+    </p>
+  </details>
+
+  <details>
+    <summary>Photo Meal IA est-il actif ?</summary>
+    <p>
+      Non, l'analyse par photo reste à développer.
+    </p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  🟢 NutriBlitz Pro • Nutrition • Performance • Organisation
+  <br>
+  © <span id="year"></span>
+</footer>
+
+<script>
+'use strict';
+
+// Menu mobile
+const menuBtn = document.getElementById('menuBtn');
+const menu = document.getElementById('menu');
+
+menuBtn.addEventListener('click', () => {
+  const opened = menu.classList.toggle('open');
+  menuBtn.textContent = opened ? '✕' : '☰';
+  menuBtn.setAttribute('aria-expanded', String(opened));
+});
+
+menu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    menuBtn.textContent = '☰';
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+// Démonstration nutritionnelle
+const meals = [];
+
+const goals = {
+  calories:2400,
+  protein:140,
+  carbs:250,
+  fat:70
+};
+
+const names = {
+  calories:'cal',
+  protein:'protein',
+  carbs:'carb',
+  fat:'fat'
+};
+
+function updateDashboard() {
+  const totals = {
+    calories:0,
+    protein:0,
+    carbs:0,
+    fat:0
+  };
+
+  for (const meal of meals) {
+    for (const key of Object.keys(totals)) {
+      totals[key] += meal[key];
+    }
+  }
+
+  for (const key of Object.keys(totals)) {
+    const percentage = Math.round(
+      totals[key] / goals[key] * 100
+    );
+
+    const prefix = names[key];
+
+    document.getElementById(prefix + 'Ring')
+      .style.setProperty(
+        '--progress',
+        Math.min(100, percentage) + '%'
+      );
+
+    document.getElementById(prefix + 'Percent')
+      .textContent = percentage + ' %';
+
+    document.getElementById(prefix + 'Text')
+      .textContent =
+        Number(totals[key].toFixed(1)) +
+        ' / ' +
+        goals[key] +
+        (key === 'calories' ? ' kcal' : ' g');
+  }
+
+  const list = document.getElementById('mealList');
+  list.replaceChildren();
+
+  meals.forEach((meal, index) => {
+    const div = document.createElement('div');
+    const text = document.createElement('span');
+    const button = document.createElement('button');
+
+    div.className = 'meal-item';
+
+    text.textContent =
+      meal.name + ' • ' +
+      meal.calories + ' kcal • ' +
+      meal.protein + ' g protéines';
+
+    button.type = 'button';
+    button.className = 'btn';
+    button.textContent = 'Retirer';
+
+    button.addEventListener('click', () => {
+      meals.splice(index, 1);
+      updateDashboard();
+    });
+
+    div.append(text, button);
+    list.append(div);
+  });
+}
+
+document.getElementById('mealForm')
+  .addEventListener('submit', event => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+
+    const name = document.getElementById('mealName')
+      .value.trim();
+
+    if (!name) return;
+
+    const meal = { name };
+
+    const inputs = {
+      calories:'mealCalories',
+      protein:'mealProtein',
+      carbs:'mealCarbs',
+      fat:'mealFat'
+    };
+
+    for (const [key, id] of Object.entries(inputs)) {
+      const input = document.getElementById(id);
+      const value = Number(input.value);
+
+      if (
+        input.value === '' ||
+        !Number.isFinite(value) ||
+        value < 0 ||
+        value > Number(input.max)
+      ) {
+        document.getElementById('mealStatus')
+          .textContent = 'Valeurs invalides.';
+        return;
+      }
+
+      meal[key] = value;
+    }
+
+    if (meals.length >= 30) {
+      document.getElementById('mealStatus')
+        .textContent = 'Limite de 30 repas.';
+      return;
+    }
+
+    meals.push(meal);
+    updateDashboard();
+    form.reset();
+
+    document.getElementById('mealStatus')
+      .textContent = 'Repas ajouté.';
+  });
+
+document.getElementById('resetMeals')
+  .addEventListener('click', () => {
+    meals.length = 0;
+    updateDashboard();
+    document.getElementById('mealStatus').textContent = '';
+  });
+
+updateDashboard();
+</script>
+
+<script type="module">
+'use strict';
+
+// Configuration Supabase
+const SUPABASE_URL =
+  'https://dzuwvsfsidnnhisrysga.supabase.co';
+
+const SUPABASE_KEY =
+  'sb_publishable_EmbYKhanQnc9Yq-WgawrrQ_kbIsOQbz';
+
+const SITE_URL =
+  'https://lkima-ship.github.io/NutriBlitz-App-Luxe/';
+
+const form = document.getElementById('nutriAuthForm');
+const msg = document.getElementById('nutriAuthMessage');
+const panel = document.getElementById('connectedPanel');
+
+const emailInput = document.getElementById('nutriEmail');
+const passwordInput = document.getElementById('nutriPassword');
+
+const loginBtn = document.getElementById('nutriLogin');
+const signupBtn = document.getElementById('nutriSignup');
+const resetBtn = document.getElementById('nutriResetPassword');
+
+let sb = null;
+let authBusy = false;
+let paymentModuleReady = false;
+
+// Afficher un message
+function showMessage(text, isError = false) {
+  msg.textContent = text;
+  msg.className = isError
+    ? 'status error'
+    : 'status success';
+}
+
+// Traduire les erreurs courantes
+function translateError(error) {
+  const message = String(error?.message || error || '');
+
+  if (/already registered|already exists/i.test(message)) {
+    return 'Cette adresse e-mail est déjà utilisée.';
+  }
+
+  if (/invalid login credentials/i.test(message)) {
+    return 'Adresse e-mail ou mot de passe incorrect.';
+  }
+
+  if (/email not confirmed/i.test(message)) {
+    return 'Confirme ton adresse e-mail avant de te connecter.';
+  }
+
+  if (/password should be at least|weak password/i.test(message)) {
+    return 'Choisis un mot de passe plus sécurisé.';
+  }
+
+  if (/signup is disabled|signups not allowed/i.test(message)) {
+    return 'Les inscriptions sont désactivées dans Supabase.';
+  }
+
+  if (/email rate limit|too many requests/i.test(message)) {
+    return 'Trop de demandes. Réessaie plus tard.';
+  }
+
+  if (/failed to fetch|networkerror/i.test(message)) {
+    return 'Connexion au serveur impossible. Vérifie Internet.';
+  }
+
+  return message || 'Une erreur est survenue.';
+}
+
+// Bloquer les doubles clics
+function setBusy(busy) {
+  authBusy = busy;
+
+  loginBtn.disabled = busy;
+  signupBtn.disabled = busy;
+  resetBtn.disabled = busy;
+}
+
+// Vérifier les champs
+function validateFields() {
+  if (!emailInput.value.trim()) {
+    showMessage('Entre ton adresse e-mail.', true);
+    emailInput.focus();
+    return false;
+  }
+
+  if (!emailInput.checkValidity()) {
+    showMessage('Adresse e-mail invalide.', true);
+    emailInput.focus();
+    return false;
+  }
+
+  if (passwordInput.value.length < 8) {
+    showMessage(
+      'Le mot de passe doit contenir au moins 8 caractères.',
+      true
+    );
+    passwordInput.focus();
+    return false;
+  }
+
+  return true;
+}
+
+// Vérifier uniquement l'e-mail
+function validateEmail() {
+  if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+    showMessage('Entre une adresse e-mail valide.', true);
+    emailInput.focus();
+    return false;
+  }
+
+  return true;
+}
+
+// Vérification de l'abonnement
+async function getSubscription() {
+  if (
+    !paymentModuleReady ||
+    typeof window.nutriblitzAccess !== 'function'
+  ) {
+    return {
+      access:false,
+      plan:null,
+      error:'Service des abonnements indisponible.'
+    };
+  }
+
+  return await window.nutriblitzAccess();
+}
+
+// Afficher le compte connecté
+async function refresh() {
+  if (!sb) return;
+
+  try {
+    const { data, error } = await sb.auth.getUser();
+
+    if (error) {
+      console.warn('Supabase Auth :', error.message);
+    }
+
+    const user = data?.user || null;
+
+    form.hidden = Boolean(user);
+    panel.hidden = !user;
+
+    if (!user) {
+      document.getElementById('connectedEmail')
+        .textContent = '';
+
+      document.getElementById('subscriptionInfo')
+        .textContent = '';
+
+      return;
+    }
+
+    document.getElementById('connectedEmail')
+      .textContent = 'Connecté : ' + (user.email || '');
+
+    const subscription = await getSubscription();
+
+    const info = document.getElementById('subscriptionInfo');
+
+    if (subscription.access) {
+      info.textContent =
+        '✅ Abonnement actif : ' +
+        String(subscription.plan || 'actif').toUpperCase();
+    } else if (subscription.error) {
+      info.textContent =
+        'Vérification de l’abonnement indisponible : ' +
+        subscription.error;
+    } else {
+      info.textContent = 'Aucun abonnement actif.';
+    }
+
+  } catch (error) {
+    showMessage(translateError(error), true);
+  }
+}
+
+// Initialisation Supabase
+async function initializeAuth() {
+  try {
+    showMessage('Initialisation de la connexion…');
+
+    const { createClient } = await import(
+      'https://esm.sh/@supabase/supabase-js@2'
+    );
+
+    sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: {
+        persistSession:true,
+        autoRefreshToken:true,
+        detectSessionInUrl:true
+      }
+    });
+
+    window.nutriblitzSupabase = sb;
+
+    // Le module de paiement ne doit pas bloquer l'inscription
+    import('./client-integration.js')
+      .then(async () => {
+        paymentModuleReady = true;
+        await refresh();
+      })
+      .catch(error => {
+        console.error('Module de paiement :', error);
+      });
+
+    // Connexion
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      if (authBusy || !validateFields()) return;
+
+      setBusy(true);
+      showMessage('Connexion en cours…');
+
+      try {
+        const { error } = await sb.auth.signInWithPassword({
+          email:emailInput.value.trim(),
+          password:passwordInput.value
+        });
+
+        if (error) throw error;
+
+        passwordInput.value = '';
+
+        showMessage('✅ Connexion réussie.');
+        await refresh();
+
+      } catch (error) {
+        showMessage(
+          'Connexion impossible : ' + translateError(error),
+          true
+        );
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    // Création de compte
+    signupBtn.addEventListener('click', async () => {
+      if (authBusy || !validateFields()) return;
+
+      setBusy(true);
+      showMessage('Création de ton compte…');
+
+      try {
+        const { data, error } = await sb.auth.signUp({
+          email:emailInput.value.trim(),
+          password:passwordInput.value,
+          options: {
+            emailRedirectTo:SITE_URL
+          }
+        });
+
+        if (error) throw error;
+
+        passwordInput.value = '';
+
+        if (data?.session) {
+          showMessage('✅ Ton compte est créé et connecté.');
+          await refresh();
+        } else {
+          showMessage(
+            '✅ Demande d’inscription reçue. ' +
+            'Si une confirmation est nécessaire, ' +
+            'vérifie ta boîte e-mail et tes courriers indésirables. ' +
+            'Si tu possèdes déjà un compte, connecte-toi.'
+          );
+        }
+
+      } catch (error) {
+        showMessage(
+          'Inscription impossible : ' + translateError(error),
+          true
+        );
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    // Mot de passe oublié
+    resetBtn.addEventListener('click', async () => {
+      if (authBusy || !validateEmail()) return;
+
+      setBusy(true);
+      showMessage('Envoi de la demande…');
+
+      try {
+        const { error } = await sb.auth.resetPasswordForEmail(
+          emailInput.value.trim(),
+          {
+            redirectTo:SITE_URL
+          }
+        );
+
+        if (error) throw error;
+
+        showMessage(
+          'Si cette adresse possède un compte, ' +
+          'un e-mail de réinitialisation sera envoyé.'
+        );
+
+      } catch (error) {
+        showMessage(translateError(error), true);
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    // Déconnexion
+    document.getElementById('nutriLogout')
+      .addEventListener('click', async () => {
+        try {
+          const { error } = await sb.auth.signOut();
+
+          if (error) throw error;
+
+          showMessage('✅ Tu es déconnecté.');
+          await refresh();
+
+        } catch (error) {
+          showMessage(translateError(error), true);
+        }
+      });
+
+    // Choix des abonnements
+    document.querySelectorAll('[data-plan]')
+      .forEach(button => {
+        button.addEventListener('click', async () => {
+          try {
+            const { data, error } = await sb.auth.getSession();
+
+            if (error) throw error;
+
+            if (!data?.session) {
+              showMessage(
+                'Connecte-toi avant de choisir un abonnement.'
+              );
+
+              location.hash = 'espace-client';
+              emailInput.focus();
+              return;
+            }
+
+            if (
+              !paymentModuleReady ||
+              typeof window.nutriblitzCheckout !== 'function'
+            ) {
+              throw new Error(
+                'Service de paiement indisponible.'
+              );
+            }
+
+            await window.nutriblitzCheckout(
+              button.dataset.plan
+            );
+
+          } catch (error) {
+            showMessage(translateError(error), true);
+            location.hash = 'espace-client';
+          }
+        });
+      });
+
+    // Gérer l'abonnement
+    document.getElementById('manageSubscription')
+      .addEventListener('click', async () => {
+        if (
+          !paymentModuleReady ||
+          typeof window.nutriblitzPortal !== 'function'
+        ) {
+          showMessage(
+            'Gestion des abonnements indisponible.',
+            true
+          );
+          return;
+        }
+
+        await window.nutriblitzPortal();
+      });
+
+    // Dashboard réservé aux abonnés
+    document.getElementById('openDashboard')
+      .addEventListener('click', async () => {
+        const subscription = await getSubscription();
+
+        if (subscription.access) {
+          location.href = './dashboard.html';
+        } else {
+          showMessage(
+            'Un abonnement actif est nécessaire pour accéder au dashboard.',
+            true
+          );
+        }
+      });
+
+    // Suivre les changements de connexion
+    sb.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') {
+        form.hidden = false;
+        panel.hidden = true;
+      }
+
+      if (event === 'SIGNED_IN' && session?.user) {
+        form.hidden = true;
+        panel.hidden = false;
+
+        document.getElementById('connectedEmail')
+          .textContent =
+            'Connecté : ' + (session.user.email || '');
+      }
+
+      if (event === 'PASSWORD_RECOVERY') {
+        showMessage(
+          'Lien de récupération ouvert. ' +
+          'Utilise la procédure de modification du mot de passe.'
+        );
+      }
+    });
+
+    showMessage('');
+    await refresh();
+
+  } catch (error) {
+    console.error('Initialisation Supabase :', error);
+
+    showMessage(
+      'Impossible de charger la connexion : ' +
+      translateError(error),
+      true
+    );
+  }
+}
+
+initializeAuth();
+</script>
+
+</body>
+</html>
