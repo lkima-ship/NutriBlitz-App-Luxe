@@ -13,7 +13,11 @@ const auth = createClient(process.env.SUPABASE_URL,process.env.SUPABASE_PUBLISHA
 const prices = {starter:'price_1UrYpdJ9PYrZBJNi0mpJQOGX',pro:'price_1UrYshJ9PYrZBJNiZAsxPSgV',elite:'price_1UrYx6J9PYrZBJNiqIKd2vSH'};
 const planFromPrice = id => Object.keys(prices).find(p=>prices[p]===id) || null;
 const app=express(); app.disable('x-powered-by');
-app.use(cors({origin:SITE.slice(0,-1)}));
+app.use(cors({
+  origin: 'https://lkima-ship.github.io',
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.get('/health',(_,res)=>res.json({ok:true}));
 async function saveSubscription(subscription, userId){
  const priceId=subscription.items.data[0]?.price?.id;
